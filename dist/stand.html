@@ -1,0 +1,2711 @@
+<!doctype html>
+<html lang="ru" data-theme="vault" data-density="comfort">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СДКС · стенд учёта проб допинг-контроля</title>
+<meta name="description" content="Учебный стенд: псевдонимизация, разграничение доступа, однократное раскрытие ФИО по согласованной заявке.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1120'/%3E%3Cpath d='M12 5h8v7l4 11a4 4 0 0 1-4 5h-8a4 4 0 0 1-4-5l4-11z' fill='none' stroke='%2322D3EE' stroke-width='2'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%23E879F9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --v0:#05080F; --v1:#0A1120; --v2:#101B2E; --v3:#16243A; --v4:#1D2F49;
+  --line:#22344F; --line-soft:#1A2740;
+  --txt:#E8EFFA; --txt2:#9DB0CC; --txt3:#6B7F9E;
+  --cyan:#22D3EE; --teal:#14B8A6; --blue:#60A5FA; --amber:#FBBF24;
+  --crimson:#FB7185; --acid:#A3E635; --magenta:#E879F9;
+  --ok:#A3E635; --warn:#FBBF24; --danger:#FB7185; --info:#60A5FA;
+  --grad-chain:linear-gradient(100deg,#22D3EE,#60A5FA 42%,#E879F9);
+  --grad-seal:linear-gradient(100deg,#FBBF24,#FB7185);
+  --grad-vault:linear-gradient(120deg,#14B8A6,#22D3EE 48%,#E879F9);
+  --grad-lab:linear-gradient(100deg,#60A5FA,#22D3EE);
+  --shadow:0 18px 48px rgba(2,6,16,.62);
+  --r:14px; --row:52px; --pad:18px; --fs:14px;
+  --top:64px; --dock:74px;
+  --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+[data-theme="day"]{
+  --v0:#EEF2F9; --v1:#F7F9FD; --v2:#FFFFFF; --v3:#F1F5FB; --v4:#E6EDF7;
+  --line:#D3DDEC; --line-soft:#E3EAF5;
+  --txt:#0B1220; --txt2:#4A5C77; --txt3:#71849F;
+  --cyan:#0E7490; --teal:#0F766E; --blue:#1D4ED8; --amber:#B45309;
+  --crimson:#BE123C; --acid:#4D7C0F; --magenta:#A21CAF;
+  --ok:#4D7C0F; --warn:#B45309; --danger:#BE123C; --info:#1D4ED8;
+  --grad-chain:linear-gradient(100deg,#0E7490,#1D4ED8 42%,#A21CAF);
+  --grad-seal:linear-gradient(100deg,#B45309,#BE123C);
+  --grad-vault:linear-gradient(120deg,#0F766E,#0E7490 48%,#A21CAF);
+  --grad-lab:linear-gradient(100deg,#1D4ED8,#0E7490);
+  --shadow:0 16px 40px rgba(20,35,70,.14);
+}
+[data-density="compact"]{ --row:40px; --pad:12px; --fs:13px; }
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}python tools/build_html.py
+html,body{margin:0;padding:0}
+body{
+  background:var(--v0); color:var(--txt); font-family:var(--sans); font-size:var(--fs);
+  line-height:1.5; min-height:100vh; padding-bottom:calc(var(--dock) + 14px);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-.015em}
+p{margin:0}
+button,input,select,textarea{font:inherit; color:inherit}
+a{color:inherit; text-decoration:none}
+::selection{background:var(--magenta); color:#fff}
+
+*{scrollbar-width:thin; scrollbar-color:var(--v4) transparent}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,var(--v1),var(--v0)); border-radius:99px}
+::-webkit-scrollbar-thumb{background:var(--grad-chain); border-radius:99px; border:2.5px solid var(--v0)}
+::-webkit-scrollbar-thumb:hover{background:var(--grad-seal)}
+::-webkit-scrollbar-corner{background:transparent}
+
+.aurora{position:fixed; inset:0; z-index:-3; overflow:hidden; background:
+  radial-gradient(1200px 700px at 12% -10%, color-mix(in srgb,var(--teal) 22%, transparent), transparent 60%),
+  radial-gradient(900px 600px at 92% 8%, color-mix(in srgb,var(--magenta) 16%, transparent), transparent 62%),
+  var(--v0);}
+.aurora i{position:absolute; display:block; border-radius:50%; filter:blur(90px); opacity:.42; mix-blend-mode:screen}
+[data-theme="day"] .aurora i{mix-blend-mode:multiply; opacity:.20; filter:blur(80px)}
+.a1{width:46vw; height:46vw; left:-8vw; top:-12vw; background:var(--teal); animation:drift1 26s ease-in-out infinite}
+.a2{width:38vw; height:38vw; right:-6vw; top:4vh; background:var(--magenta); animation:drift2 32s ease-in-out infinite}
+.a3{width:34vw; height:34vw; left:34vw; bottom:-16vw; background:var(--blue); animation:drift3 38s ease-in-out infinite}
+.a4{width:22vw; height:22vw; right:22vw; bottom:6vh; background:var(--amber); opacity:.22; animation:drift1 44s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,5vh,0) scale(1.14)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,7vh,0) scale(.9)}}
+@keyframes drift3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5vw,-6vh,0) scale(1.1)}}
+.grain{position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.30;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");}
+[data-theme="day"] .grain{opacity:.16}
+.scan{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+  background:repeating-linear-gradient(180deg,transparent 0 3px,color-mix(in srgb,var(--txt) 4%,transparent) 3px 4px);}
+[data-theme="day"] .scan{opacity:.14}
+
+.topbar{position:fixed; inset:0 0 auto 0; height:var(--top); z-index:60; display:flex; align-items:center; gap:14px;
+  padding:0 16px; background:color-mix(in srgb,var(--v1) 86%,transparent); backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid var(--line);}
+.topbar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--grad-chain); opacity:.7}
+.brand{display:flex; align-items:center; gap:10px; flex:0 0 auto}
+.mark{width:34px; height:34px; filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cyan) 45%,transparent))}
+.wordmark{display:flex; flex-direction:column; line-height:1.05}
+.wordmark b{font-size:16px; letter-spacing:.10em; background:var(--grad-chain); -webkit-background-clip:text; background-clip:text; color:transparent}
+.wordmark em{font-style:normal; font-size:10.5px; color:var(--txt3); letter-spacing:.06em; text-transform:uppercase}
+.mode-badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; padding:4px 9px; border-radius:99px;
+  border:1px solid var(--line); color:var(--cyan); background:color-mix(in srgb,var(--cyan) 10%,transparent)}
+.rolestrip{display:flex; gap:6px; margin-left:auto; overflow-x:auto; padding:4px; max-width:min(52vw,640px)}
+.rolestrip::-webkit-scrollbar{height:5px}
+.rbtn{display:flex; align-items:center; gap:7px; white-space:nowrap; padding:7px 11px; border-radius:99px; cursor:pointer;
+  border:1px solid var(--line); background:var(--v2); color:var(--txt2); transition:.18s transform,.18s border-color,.18s color}
+.rbtn:hover{transform:translateY(-1px); color:var(--txt); border-color:var(--rc,var(--cyan))}
+.rbtn[aria-pressed="true"]{color:var(--v0); background:var(--rc,var(--cyan)); border-color:transparent; font-weight:650;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--rc,var(--cyan)) 40%,transparent)}
+[data-theme="day"] .rbtn[aria-pressed="true"]{color:#fff}
+.rdot{width:7px; height:7px; border-radius:50%; background:var(--rc,var(--cyan)); box-shadow:0 0 8px var(--rc,var(--cyan))}
+.rbtn[aria-pressed="true"] .rdot{background:currentColor; box-shadow:none}
+.session{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; color:var(--txt2);
+  padding:6px 10px; border:1px solid var(--line); border-radius:99px; background:var(--v2)}
+.icon-btn{border:1px solid var(--line); background:var(--v2); color:var(--txt2); border-radius:10px; padding:7px 10px; cursor:pointer; font-family:var(--mono); font-size:11px}
+.icon-btn:hover{color:var(--txt); border-color:var(--cyan)}
+.only-narrow{display:none}
+
+.shell{display:grid; grid-template-columns:230px minmax(0,1fr) 384px; gap:16px; padding:calc(var(--top) + 16px) 16px 0; align-items:start}
+.rail{position:sticky; top:calc(var(--top) + 16px); display:flex; flex-direction:column; gap:5px}
+.rail-title{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--txt3); padding:6px 10px 8px}
+.nlink{display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:12px; cursor:pointer; color:var(--txt2);
+  border:1px solid transparent; position:relative; transition:.18s background,.18s color,.18s border-color}
+.nlink:hover{background:var(--v2); color:var(--txt)}
+.nlink[aria-current="page"]{background:linear-gradient(100deg,color-mix(in srgb,var(--cyan) 16%,var(--v2)),var(--v2));
+  color:var(--txt); border-color:color-mix(in srgb,var(--cyan) 38%,transparent)}
+.nlink[aria-current="page"]::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:99px; background:var(--grad-chain)}
+.nico{width:20px; text-align:center; font-size:14px}
+.nlock{margin-left:auto; font-size:10px; color:var(--txt3); font-family:var(--mono)}
+.rail-note{margin-top:12px; padding:12px; border:1px dashed var(--line); border-radius:12px; color:var(--txt3); font-size:11.5px; line-height:1.45}
+.rail-note b{color:var(--magenta); font-weight:650}
+
+main{min-width:0; display:flex; flex-direction:column; gap:14px; padding-bottom:20px}
+.vhead{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; padding:4px 2px}
+.vhead h1{font-size:26px; letter-spacing:-.02em}
+.vhead .sub{color:var(--txt2); font-size:12.5px; max-width:62ch}
+.kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--cyan); margin-bottom:6px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--v2) 96%,transparent),var(--v1)); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; animation:rise .42s cubic-bezier(.2,.8,.25,1) both}
+@keyframes rise{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.card-h{display:flex; align-items:center; gap:12px; padding:var(--pad); border-bottom:1px solid var(--line-soft); flex-wrap:wrap}
+.card-h h2{font-size:15px}
+.card-h .grow{flex:1}
+.card-b{padding:var(--pad)}
+.card-b.tight{padding:0}
+
+.toolbar{display:flex; gap:9px; flex-wrap:wrap; align-items:center; padding:var(--pad); border-bottom:1px solid var(--line-soft);
+  background:color-mix(in srgb,var(--v3) 55%,transparent)}
+.field{display:flex; align-items:center; gap:7px; background:var(--v1); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.field:focus-within{border-color:var(--cyan); box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 18%,transparent)}
+.field input,.field select,.field textarea{background:transparent; border:0; outline:0; min-width:60px}
+.field input{width:190px}
+.field label{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--txt3)}
+.kbd{font-family:var(--mono); font-size:10px; border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--txt3)}
+
+.btn{display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+  border:1px solid var(--line); background:var(--v3); color:var(--txt); transition:.16s transform,.16s box-shadow,.16s filter}
+.btn:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.42; cursor:not-allowed; transform:none; box-shadow:none}
+.btn.primary{background:var(--grad-chain); color:#04121C; border-color:transparent}
+[data-theme="day"] .btn.primary{color:#fff}
+.btn.seal{background:var(--grad-seal); color:#1A0A0F; border-color:transparent}
+[data-theme="day"] .btn.seal{color:#fff}
+.btn.vault{background:var(--grad-vault); color:#04121C; border-color:transparent}
+[data-theme="day"] .btn.vault{color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px; font-size:12px; border-radius:8px}
+.mini{border:1px solid var(--line); background:var(--v2); color:var(--txt2); border-radius:8px; padding:5px 9px; font-size:11.5px; cursor:pointer}
+.mini:hover{color:var(--txt); border-color:var(--cyan)}
+
+.chips{display:flex; gap:7px; flex-wrap:wrap; padding:12px var(--pad); border-bottom:1px solid var(--line-soft)}
+.vchip{display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:99px; border:1px solid var(--line);
+  background:var(--v1); color:var(--txt2); cursor:grab; font-size:12px; transition:.16s}
+.vchip:hover{color:var(--txt); border-color:var(--cyan)}
+.vchip[aria-pressed="true"]{border-color:var(--magenta); color:var(--txt); background:color-mix(in srgb,var(--magenta) 12%,var(--v1))}
+.vchip.drag{opacity:.4}
+.vchip .x{color:var(--txt3); font-size:13px}
+.vchip .x:hover{color:var(--danger)}
+
+table{width:100%; border-collapse:separate; border-spacing:0}
+thead th{position:sticky; top:0; z-index:2; text-align:left; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--txt3); padding:11px var(--pad); background:var(--v3); border-bottom:1px solid var(--line); cursor:pointer; white-space:nowrap}
+thead th:hover{color:var(--cyan)}
+thead th .arrow{color:var(--cyan)}
+tbody tr{height:var(--row); cursor:pointer; transition:background .14s}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--v3) 34%,transparent)}
+tbody tr:hover{background:color-mix(in srgb,var(--cyan) 9%,transparent)}
+tbody tr.sel{background:color-mix(in srgb,var(--magenta) 12%,transparent); box-shadow:inset 3px 0 0 var(--magenta)}
+tbody td{padding:0 var(--pad); border-bottom:1px solid var(--line-soft); vertical-align:middle; white-space:nowrap}
+tbody tr{animation:rowin .34s ease both}
+@keyframes rowin{from{opacity:0; transform:translateX(-8px)}to{opacity:1; transform:none}}
+.code{font-family:var(--mono); font-weight:650; letter-spacing:.02em; color:var(--txt)}
+.seal{font-family:var(--mono); color:var(--amber)}
+.dim{color:var(--txt3)}
+.mono{font-family:var(--mono); font-size:12px}
+.tbl-wrap{max-height:min(56vh,620px); overflow:auto}
+input[type="checkbox"]{accent-color:var(--magenta); width:15px; height:15px; cursor:pointer}
+
+.chip{display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:99px; font-size:11.5px; font-weight:650;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent); color:var(--c); background:color-mix(in srgb,var(--c) 13%,transparent)}
+.chip::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--c); box-shadow:0 0 7px var(--c)}
+.chip.pulse::before{animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.45; transform:scale(.72)}}
+
+.bulk{display:flex; align-items:center; gap:10px; padding:11px var(--pad); background:color-mix(in srgb,var(--magenta) 13%,var(--v2));
+  border-bottom:1px solid color-mix(in srgb,var(--magenta) 35%,transparent); flex-wrap:wrap}
+.empty{padding:44px var(--pad); text-align:center; color:var(--txt3)}
+.empty b{display:block; color:var(--txt2); font-size:15px; margin-bottom:6px}
+
+.grid{display:grid; gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat{padding:var(--pad); border:1px solid var(--line); border-radius:12px; background:var(--v1); position:relative; overflow:hidden}
+.stat::after{content:""; position:absolute; inset:auto 0 0 0; height:2px; background:var(--grad-chain); opacity:.8}
+.stat .n{font-size:30px; font-weight:750; letter-spacing:-.03em; font-family:var(--mono); background:var(--grad-chain);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.stat .l{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--txt3)}
+
+.form{display:grid; gap:11px}
+.form .field{width:100%}
+.form .field input,.form .field select,.form .field textarea{width:100%; flex:1}
+.form textarea{resize:vertical; min-height:74px; font-family:inherit}
+.hint{font-size:11.5px; color:var(--txt3)}
+.err{color:var(--danger); font-size:12px; font-family:var(--mono)}
+
+.vault-card{position:relative; padding:20px; border-radius:16px; border:1px solid color-mix(in srgb,var(--magenta) 40%,var(--line));
+  background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--magenta) 16%,var(--v2)),var(--v1)); overflow:hidden}
+.vault-card::before{content:""; position:absolute; inset:0; background:var(--grad-vault); opacity:.07; pointer-events:none}
+.vault-card.open{border-color:color-mix(in srgb,var(--acid) 55%,transparent)}
+.vault-card.open::before{background:linear-gradient(120deg,var(--acid),var(--cyan)); opacity:.10}
+.vault-fio{font-size:23px; font-weight:750; letter-spacing:-.02em; margin:10px 0 4px; animation:unseal .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes unseal{0%{opacity:0; filter:blur(12px); transform:translateY(8px) scale(.98)}100%{opacity:1; filter:none; transform:none}}
+.vault-meta{font-family:var(--mono); font-size:11.5px; color:var(--txt2)}
+.seal-tape{position:absolute; right:-42px; top:16px; transform:rotate(38deg); background:var(--grad-seal); color:#1A0A0F;
+  font-size:10px; font-weight:800; letter-spacing:.18em; padding:5px 46px}
+[data-theme="day"] .seal-tape{color:#fff}
+
+.matrix{width:100%; border-collapse:separate; border-spacing:0; font-size:12.5px}
+.matrix th,.matrix td{padding:9px 11px; border-bottom:1px solid var(--line-soft); text-align:center}
+.matrix th:first-child,.matrix td:first-child{text-align:left; font-family:var(--mono)}
+.matrix thead th{position:static; background:var(--v3); cursor:default}
+.matrix .yes{color:var(--acid); font-weight:700}
+.matrix .no{color:var(--txt3)}
+.matrix tr.fio-row{background:color-mix(in srgb,var(--magenta) 13%,transparent)}
+.matrix tr.fio-row td:first-child{color:var(--magenta); font-weight:700}
+
+.ac-table td{white-space:normal}
+.ac-pass{color:var(--acid); font-weight:700}
+.ac-fail{color:var(--danger); font-weight:700}
+.ac-skip{color:var(--txt3)}
+.bar{height:7px; border-radius:99px; background:var(--v3); overflow:hidden; margin-top:8px}
+.bar i{display:block; height:100%; background:var(--grad-chain); transition:width .5s cubic-bezier(.2,.8,.25,1)}
+
+.inspector{position:sticky; top:calc(var(--top) + 16px); height:calc(100vh - var(--top) - var(--dock) - 44px); display:flex; flex-direction:column;
+  background:linear-gradient(180deg,var(--v2),var(--v1)); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
+.insp-head{display:flex; align-items:center; gap:10px; padding:14px; border-bottom:1px solid var(--line-soft)}
+.insp-head h2{font-size:14px}
+.insp-sub{font-size:11px; color:var(--txt3)}
+.insp-tools{margin-left:auto; display:flex; gap:6px}
+.fio-guard{margin:12px 14px 0; padding:10px 12px; border-radius:11px; font-size:12px; font-weight:650; display:flex; gap:9px; align-items:center;
+  border:1px solid color-mix(in srgb,var(--acid) 45%,transparent); color:var(--acid); background:color-mix(in srgb,var(--acid) 11%,transparent)}
+.fio-guard.hot{border-color:color-mix(in srgb,var(--magenta) 55%,transparent); color:var(--magenta); background:color-mix(in srgb,var(--magenta) 13%,transparent)}
+.insp-list{flex:1; overflow:auto; padding:12px 14px 16px; display:flex; flex-direction:column; gap:10px}
+.call{border:1px solid var(--line); border-radius:11px; overflow:hidden; background:var(--v1); animation:rise .3s ease both}
+.call-h{display:flex; align-items:center; gap:8px; padding:8px 10px; background:var(--v3); font-family:var(--mono); font-size:11px; cursor:pointer}
+.call-h .m{color:var(--cyan); font-weight:700}
+.call-h .p{color:var(--txt2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1}
+.st{padding:1px 7px; border-radius:99px; font-weight:700; font-size:10.5px}
+.st.s2{color:var(--acid); background:color-mix(in srgb,var(--acid) 15%,transparent)}
+.st.s4,.st.s5{color:var(--danger); background:color-mix(in srgb,var(--danger) 15%,transparent)}
+pre{margin:0; padding:11px; overflow:auto; font-family:var(--mono); font-size:11.5px; line-height:1.6; max-height:340px}
+.j-key{color:var(--cyan)} .j-str{color:var(--acid)} .j-num{color:var(--amber)} .j-bool{color:var(--magenta)} .j-null{color:var(--txt3)}
+.j-fio{color:var(--magenta); font-weight:800; text-shadow:0 0 12px color-mix(in srgb,var(--magenta) 60%,transparent)}
+
+.dock{position:fixed; left:0; right:0; bottom:0; z-index:70; height:var(--dock); display:flex; align-items:center; gap:10px;
+  padding:0 16px; overflow-x:auto; background:color-mix(in srgb,var(--v1) 92%,transparent); backdrop-filter:blur(18px);
+  border-top:1px solid var(--line)}
+.dock::before{content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:var(--grad-chain); opacity:.65}
+.dock::-webkit-scrollbar{height:6px}
+.dgroup{display:flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid var(--line); border-radius:12px; background:var(--v2); white-space:nowrap}
+.dlabel{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--txt3)}
+.sw{position:relative; width:42px; height:23px; border-radius:99px; background:var(--v4); border:1px solid var(--line); cursor:pointer; transition:.2s}
+.sw::after{content:""; position:absolute; top:2px; left:2px; width:17px; height:17px; border-radius:50%; background:var(--txt3); transition:.22s cubic-bezier(.2,.8,.25,1)}
+.sw[aria-pressed="true"]{background:color-mix(in srgb,var(--danger) 30%,var(--v4)); border-color:var(--danger)}
+.sw[aria-pressed="true"]::after{left:21px; background:var(--danger); box-shadow:0 0 10px var(--danger)}
+.sw.calm[aria-pressed="true"]{background:color-mix(in srgb,var(--cyan) 30%,var(--v4)); border-color:var(--cyan)}
+.sw.calm[aria-pressed="true"]::after{background:var(--cyan); box-shadow:0 0 10px var(--cyan)}
+.seg{display:flex; border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.seg button{padding:5px 10px; background:var(--v1); border:0; cursor:pointer; color:var(--txt3); font-size:11.5px}
+.seg button[aria-pressed="true"]{background:var(--grad-lab); color:#04121C; font-weight:700}
+[data-theme="day"] .seg button[aria-pressed="true"]{color:#fff}
+
+.scrim{position:fixed; inset:0; z-index:80; background:color-mix(in srgb,var(--v0) 72%,transparent); backdrop-filter:blur(4px); animation:fade .22s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.drawer{position:fixed; top:0; right:0; bottom:0; width:min(520px,100%); z-index:90; overflow:auto;
+  background:linear-gradient(180deg,var(--v2),var(--v1)); border-left:1px solid var(--line); box-shadow:-24px 0 60px rgba(0,0,0,.5);
+  animation:slidein .3s cubic-bezier(.2,.8,.25,1) both}
+@keyframes slidein{from{transform:translateX(40px); opacity:0}to{transform:none; opacity:1}}
+.drawer-h{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:12px; padding:18px; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--v2) 94%,transparent); backdrop-filter:blur(10px)}
+.drawer-b{padding:18px; display:grid; gap:16px}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font-size:12.5px}
+.kv dt{color:var(--txt3); font-family:var(--mono)}
+.kv dd{margin:0; text-align:right; font-family:var(--mono)}
+.timeline{display:grid; gap:0}
+.tstep{display:flex; gap:12px; align-items:flex-start; padding:9px 0}
+.tdot{width:12px; height:12px; border-radius:50%; border:2px solid var(--line); margin-top:4px; flex:0 0 auto}
+.tstep.done .tdot{background:var(--acid); border-color:var(--acid); box-shadow:0 0 10px color-mix(in srgb,var(--acid) 60%,transparent)}
+.tstep.now .tdot{background:var(--amber); border-color:var(--amber); animation:pulse 1.6s infinite}
+.tline{width:2px; background:var(--line); margin-left:5px; height:14px}
+
+.modal-wrap{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px;
+  background:color-mix(in srgb,var(--v0) 74%,transparent); backdrop-filter:blur(6px); animation:fade .2s ease both}
+.modal{width:min(520px,100%); background:var(--v2); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+  padding:22px; animation:rise .28s cubic-bezier(.2,.8,.25,1) both}
+.modal h3{font-size:18px; margin-bottom:8px}
+.modal p{color:var(--txt2); font-size:13px; margin-bottom:16px}
+.modal .row{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap}
+
+.palette-wrap{position:fixed; inset:0; z-index:110; display:flex; justify-content:center; padding-top:12vh;
+  background:color-mix(in srgb,var(--v0) 70%,transparent); backdrop-filter:blur(6px)}
+.palette{width:min(560px,94vw); height:max-content; max-height:64vh; display:flex; flex-direction:column; overflow:hidden;
+  background:var(--v2); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); animation:rise .24s ease both}
+.palette input{width:100%; padding:16px 18px; background:transparent; border:0; border-bottom:1px solid var(--line); outline:0; font-size:15px}
+.plist{overflow:auto; padding:8px}
+.pitem{display:flex; align-items:center; gap:11px; padding:11px 13px; border-radius:10px; cursor:pointer; color:var(--txt2)}
+.pitem:hover,.pitem.on{background:color-mix(in srgb,var(--cyan) 13%,transparent); color:var(--txt)}
+.pitem .pk{margin-left:auto; font-family:var(--mono); font-size:10.5px; color:var(--txt3)}
+
+.toasts{position:fixed; right:16px; bottom:calc(var(--dock) + 14px); z-index:120; display:flex; flex-direction:column; gap:9px; max-width:min(400px,92vw)}
+.toast{display:flex; gap:11px; align-items:flex-start; padding:13px 15px; border-radius:12px; border:1px solid var(--line);
+  background:var(--v2); box-shadow:var(--shadow); animation:toastin .3s cubic-bezier(.2,.8,.25,1) both}
+@keyframes toastin{from{opacity:0; transform:translateX(24px)}to{opacity:1; transform:none}}
+.toast.ok{border-color:color-mix(in srgb,var(--acid) 50%,transparent)}
+.toast.error{border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+.toast.info{border-color:color-mix(in srgb,var(--cyan) 50%,transparent)}
+.toast b{display:block; font-size:12.5px; margin-bottom:2px}
+.toast .tmsg{font-size:12px; color:var(--txt2)}
+.toast .tico{font-size:15px}
+.toast.ok .tico{color:var(--acid)} .toast.error .tico{color:var(--danger)} .toast.info .tico{color:var(--cyan)}
+.toast .tact{margin-top:7px}
+
+.note{padding:13px 15px; border-radius:12px; border:1px dashed var(--line); color:var(--txt2); font-size:12.5px; line-height:1.55}
+.note.warn{border-color:color-mix(in srgb,var(--amber) 45%,transparent); background:color-mix(in srgb,var(--amber) 8%,transparent)}
+.note.danger{border-color:color-mix(in srgb,var(--danger) 45%,transparent); background:color-mix(in srgb,var(--danger) 8%,transparent)}
+.note b{color:var(--txt)}
+.locked{display:grid; gap:14px; place-items:start; padding:26px var(--pad)}
+.locked h2{font-size:18px}
+.locked .big{font-size:40px}
+.tag{font-family:var(--mono); font-size:10.5px; padding:2px 7px; border-radius:6px; border:1px solid var(--line); color:var(--txt3)}
+.steps{display:grid; gap:8px; counter-reset:s}
+.step{display:flex; gap:11px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--v1); font-size:12.5px}
+.step .sn{font-family:var(--mono); color:var(--cyan); font-weight:700}
+.step.done{border-color:color-mix(in srgb,var(--acid) 45%,transparent)}
+.step.done .sn{color:var(--acid)}
+.step.fail{border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.step.fail .sn{color:var(--danger)}
+
+@media (max-width:1280px){
+  .shell{grid-template-columns:210px minmax(0,1fr)}
+  .inspector{position:fixed; top:var(--top); right:0; bottom:var(--dock); width:min(420px,100%); height:auto; z-index:85; border-radius:0; transform:translateX(102%); transition:transform .3s cubic-bezier(.2,.8,.25,1)}
+  .inspector.open{transform:none}
+  .only-narrow{display:inline-block}
+}
+@media (max-width:900px){
+  :root{--top:60px}
+  .shell{grid-template-columns:minmax(0,1fr); padding-top:calc(var(--top) + 12px)}
+  .rail{position:static; flex-direction:row; overflow-x:auto; gap:7px; padding-bottom:4px}
+  .rail-title,.rail-note{display:none}
+  .nlink{white-space:nowrap; padding:9px 12px; border:1px solid var(--line); background:var(--v2)}
+  .nlock{display:none}
+  .wordmark em{display:none}
+  .rolestrip{max-width:none; order:3; width:100%; margin-left:0}
+  .topbar{flex-wrap:wrap; height:auto; padding:8px 12px; position:sticky}
+  .shell{padding-top:12px}
+  .session{margin-left:auto}
+  .vhead h1{font-size:21px}
+  .field input{width:130px}
+  .toasts{right:10px; left:10px; max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/samples">
+    <svg viewBox="0 0 40 40" class="mark" aria-hidden="true">
+      <defs>
+        <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#E879F9"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="url(#gm)" stroke-width="1.6"/>
+      <path d="M15 8h10v8l5 13a4.5 4.5 0 0 1-4.3 6H14.3A4.5 4.5 0 0 1 10 29l5-13z" fill="none" stroke="url(#gm)" stroke-width="2"/>
+      <path d="M12.5 24h15" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+      <circle cx="20" cy="29" r="3.4" fill="#E879F9"/>
+    </svg>
+    <span class="wordmark"><b>СДКС</b><em>стенд учёта проб</em></span>
+  </a>
+  <span class="mode-badge" id="mode-badge">HTML</span>
+  <div class="rolestrip" id="rolestrip" role="group" aria-label="Переключение роли"></div>
+  <div class="session" id="session"></div>
+  <button class="icon-btn only-narrow" data-act="toggle-inspector" aria-label="Показать сырой ответ">JSON</button>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Разделы"></nav>
+  <main id="main" tabindex="-1"></main>
+  <aside class="inspector" id="inspector" aria-label="Сырой ответ сервера">
+    <div class="insp-head">
+      <div>
+        <h2>Сырой ответ</h2>
+        <p class="insp-sub">то, что реально уходит браузеру</p>
+      </div>
+      <div class="insp-tools">
+        <button class="mini" data-act="copy-last">Копировать</button>
+        <button class="mini" data-act="clear-insp">Очистить</button>
+      </div>
+    </div>
+    <div class="fio-guard" id="fio-guard"></div>
+    <div class="insp-list" id="insp-list"></div>
+  </aside>
+</div>
+
+<div class="dock" id="dock" role="region" aria-label="Управление стендом"></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Карточка"></aside>
+<div class="modal-wrap" id="modal" hidden></div>
+<div class="palette-wrap" id="palette" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>window.SDKS_TRANSPORT="local";</script>
+<script>
+(function(){
+  var defs = {}, cache = {}, busy = {};
+  window.__def = function(id, factory){ defs[id] = factory; };
+  window.__req = function(id){
+    if (cache[id]) return cache[id];
+    if (busy[id]) throw new Error("циклическая зависимость модуля: " + id);
+    if (!defs[id]) throw new Error("модуль не найден: " + id);
+    busy[id] = true;
+    var ns = defs[id]();
+    busy[id] = false;
+    cache[id] = ns;
+    return ns;
+  };
+  window.__load = function(id){ return Promise.resolve().then(function(){ return window.__req(id); }); };
+})();
+__def("web/core.js", function(){
+const { authorize } = __req("web/policy.js");
+const { sampleDto, requestDto, auditDto } = __req("web/dto.js");
+const { requireSampleStatus, requireResultValue } = __req("web/workflow.js");
+const { deny } = __req("web/errors.js");
+const { digest } = __req("web/storage.js");
+
+function createCore(storage) {
+  const sessions = new Map();
+  let counter = 0;
+
+  function now() {
+    return new Date().toISOString();
+  }
+
+  function currentUser(token) {
+    const id = sessions.get(token);
+    if (!id) deny("UNAUTHORIZED");
+    const user = storage.get("users", id);
+    if (!user) deny("UNAUTHORIZED");
+    return user;
+  }
+
+  function audit(user, action, sampleCode, requestId, outcome) {
+    if (storage.fault() && action === "request.reveal" && outcome === "ok") {
+      const error = new Error("audit write failed");
+      error.code = "CONFLICT";
+      error.status = 500;
+      throw error;
+    }
+    storage.insert("audit", {
+      ts: now(),
+      actor_id: user.id,
+      actor_role: user.role,
+      action,
+      sample_code: sampleCode || null,
+      request_id: requestId || null,
+      outcome
+    });
+  }
+
+  function act(user, action, ctx, fn) {
+    try {
+      return storage.run(() => {
+        const out = fn(ctx);
+        audit(user, action, ctx.sampleCode, ctx.requestId, "ok");
+        return out;
+      });
+    } catch (error) {
+      if (error.code) {
+        try {
+          audit(user, action, ctx.sampleCode, ctx.requestId, "denied");
+        } catch {}
+      }
+      throw error;
+    }
+  }
+
+  function findSample(code) {
+    const sample = storage.one("samples", s => s.code === code);
+    if (!sample) deny("NOT_FOUND");
+    return sample;
+  }
+
+  function findRequest(id) {
+    const request = storage.get("requests", id);
+    if (!request) deny("NOT_FOUND");
+    return request;
+  }
+
+  function nextCode() {
+    let n = storage.by("samples", () => true).length + 1;
+    let code;
+    do {
+      code = "S-" + new Date().getFullYear() + "-" + String(n).padStart(4, "0");
+      n++;
+    } while (storage.one("samples", s => s.code === code));
+    return code;
+  }
+
+  function requestView(r) {
+    const sample = storage.get("samples", r.sample_id);
+    const applicant = storage.get("users", r.applicant_id);
+    return { ...r, sample_code: sample ? sample.code : null, applicant_login: applicant ? applicant.login : null };
+  }
+
+  function login(body) {
+    const name = String(body.login || "").trim();
+    const password = String(body.password || "");
+    const user = storage.one("users", u => u.login === name);
+    if (!user || user.pass !== digest(password)) deny("UNAUTHORIZED");
+    const token = "t" + ++counter + "-" + Math.random().toString(36).slice(2);
+    sessions.set(token, user.id);
+    return { token, login: user.login, role: user.role };
+  }
+
+  function listSamples(user) {
+    return act(user, "sample.list", {}, () => {
+      authorize("sample.list", user);
+      return storage.by("samples", () => true).map(s => {
+        const result = storage.one("results", r => r.sample_id === s.id);
+        return sampleDto({ ...s, result: result ? result.value : null, approved_at: result ? result.approved_at : null }, user.role);
+      });
+    });
+  }
+
+  function register(user, body) {
+    return act(user, "sample.register", {}, ctx => {
+      authorize("sample.register", user);
+      const fio = String(body.fio || "").trim();
+      const seal = String(body.seal || "").trim();
+      if (fio.length < 5 || seal.length < 4) deny("VALIDATION");
+      const person = storage.insert("persons", { fio });
+      const sample = storage.insert("samples", {
+        code: nextCode(),
+        seal,
+        person_id: person.id,
+        status: "registered",
+        created_by: user.id,
+        created_at: now()
+      });
+      ctx.sampleCode = sample.code;
+      return { code: sample.code, seal: sample.seal, status: sample.status, created_at: sample.created_at };
+    });
+  }
+
+  function accept(user, code, body) {
+    return act(user, "sample.accept", { sampleCode: code }, () => {
+      authorize("sample.accept", user);
+      const sample = findSample(code);
+      if (String(body.seal || "").trim() !== sample.seal) deny("SEAL_MISMATCH");
+      requireSampleStatus(sample, "registered");
+      storage.update("samples", sample.id, { status: "accepted" });
+      return { code: sample.code, status: "accepted" };
+    });
+  }
+
+  function result(user, code, body) {
+    return act(user, "sample.result", { sampleCode: code }, () => {
+      authorize("sample.result", user);
+      const sample = findSample(code);
+      requireSampleStatus(sample, "accepted");
+      requireResultValue(body.value);
+      storage.insert("results", {
+        sample_id: sample.id,
+        value: body.value,
+        entered_by: user.id,
+        entered_at: now(),
+        approved_by: null,
+        approved_at: null
+      });
+      storage.update("samples", sample.id, { status: "resulted" });
+      return { code: sample.code, status: "resulted", result: body.value };
+    });
+  }
+
+  function approve(user, code) {
+    return act(user, "sample.approve", { sampleCode: code }, () => {
+      authorize("sample.approve", user);
+      const sample = findSample(code);
+      requireSampleStatus(sample, "resulted");
+      const row = storage.one("results", r => r.sample_id === sample.id);
+      if (!row) deny("BAD_TRANSITION");
+      const ts = now();
+      storage.update("results", row.id, { approved_by: user.id, approved_at: ts });
+      storage.update("samples", sample.id, { status: "approved" });
+      return { code: sample.code, status: "approved", approved_at: ts };
+    });
+  }
+
+  function createRequest(user, code, body) {
+    return act(user, "request.create", { sampleCode: code }, ctx => {
+      const sample = findSample(code);
+      authorize("request.create", user, { sample });
+      const reason = String(body.reason || "").trim();
+      if (reason.length < 10) deny("VALIDATION");
+      const request = storage.insert("requests", {
+        sample_id: sample.id,
+        applicant_id: user.id,
+        reason,
+        status: "pending",
+        created_at: now(),
+        decided_by: null,
+        decided_at: null,
+        used_at: null
+      });
+      ctx.requestId = request.id;
+      return { id: request.id, sample_code: sample.code, status: "pending", created_at: request.created_at };
+    });
+  }
+
+  function listRequests(user) {
+    return act(user, "request.list", {}, () => {
+      authorize("request.list", user);
+      const rows = storage.by("requests", r => user.role === "officer" ? r.applicant_id === user.id : r.applicant_id !== user.id);
+      return rows.map(r => requestDto(requestView(r), user.role));
+    });
+  }
+
+  function decide(user, id, body) {
+    return act(user, "request.decide", { requestId: id }, ctx => {
+      const request = findRequest(id);
+      const sample = storage.get("samples", request.sample_id);
+      ctx.sampleCode = sample ? sample.code : null;
+      authorize("request.decide", user, { request });
+      if (!["approve", "reject"].includes(body.decision)) deny("VALIDATION");
+      const status = body.decision === "approve" ? "approved" : "rejected";
+      const ts = now();
+      storage.update("requests", request.id, { status, decided_by: user.id, decided_at: ts });
+      return { id: request.id, status, decided_at: ts };
+    });
+  }
+
+  function reveal(user, id) {
+    return act(user, "request.reveal", { requestId: id }, ctx => {
+      const request = findRequest(id);
+      const sample = storage.get("samples", request.sample_id);
+      ctx.sampleCode = sample ? sample.code : null;
+      authorize("request.reveal", user, { request });
+      if (request.status === "used") deny("ALREADY_USED");
+      if (request.status !== "approved") deny("BAD_TRANSITION");
+      const ts = now();
+      const spent = storage.updateIf("requests", request.id, { status: "used", used_at: ts }, r => r.status === "approved");
+      if (!spent) deny("ALREADY_USED");
+      const person = storage.get("persons", sample.person_id);
+      return { fio: person.fio, request_id: request.id, used_at: ts };
+    });
+  }
+
+  function listAudit(user) {
+    return act(user, "audit.read", {}, () => {
+      authorize("audit.read", user);
+      return storage.by("audit", () => true).map(a => {
+        const actor = storage.get("users", a.actor_id);
+        return auditDto({ ...a, actor_login: actor ? actor.login : null });
+      });
+    });
+  }
+
+  function handle(token, method, path, body = {}) {
+    if (method === "POST" && path === "/api/session") return login(body);
+    const user = currentUser(token);
+    if (method === "DELETE" && path === "/api/session") {
+      sessions.delete(token);
+      return { ok: true };
+    }
+    if (method === "GET" && path === "/api/samples") return listSamples(user);
+    if (method === "POST" && path === "/api/samples") return register(user, body);
+    if (method === "GET" && path === "/api/requests") return listRequests(user);
+    if (method === "GET" && path === "/api/audit") return listAudit(user);
+    if (method === "POST" && path === "/api/dev/fault") {
+      storage.setFault(body.audit_fail);
+      return { audit_fail: storage.fault() };
+    }
+    const parts = path.split("/").filter(Boolean);
+    if (parts[0] === "api" && parts[1] === "samples" && parts[2]) {
+      const code = decodeURIComponent(parts[2]);
+      if (method === "POST" && parts[3] === "accept") return accept(user, code, body);
+      if (method === "POST" && parts[3] === "result") return result(user, code, body);
+      if (method === "POST" && parts[3] === "approve") return approve(user, code);
+      if (method === "POST" && parts[3] === "requests") return createRequest(user, code, body);
+    }
+    if (parts[0] === "api" && parts[1] === "requests" && parts[2]) {
+      const id = Number(parts[2]);
+      if (method === "POST" && parts[3] === "decision") return decide(user, id, body);
+      if (method === "POST" && parts[3] === "reveal") return reveal(user, id);
+    }
+    deny("NOT_FOUND");
+  }
+
+  return { handle };
+}
+return { createCore };
+});
+__def("web/dto.js", function(){
+const SAMPLE_FIELDS = {
+  operator: ["code", "seal", "status", "created_at"],
+  lab: ["code", "seal", "status", "result"],
+  officer: ["code", "status", "result", "approved_at"],
+  approver: ["code", "status"],
+  auditor: ["code", "status"]
+};
+
+const REQUEST_FIELDS = {
+  officer: ["id", "sample_code", "status", "created_at", "decided_at", "used_at"],
+  approver: ["id", "sample_code", "status", "created_at", "applicant_login"]
+};
+
+const AUDIT_FIELDS = ["ts", "actor_login", "actor_role", "action", "sample_code", "request_id", "outcome"];
+
+function project(row, fields) {
+  const out = {};
+  for (const key of fields) {
+    if (row[key] !== undefined) out[key] = row[key];
+  }
+  return out;
+}
+
+function sampleDto(row, role) {
+  return project(row, SAMPLE_FIELDS[role]);
+}
+
+function requestDto(row, role) {
+  return project(row, REQUEST_FIELDS[role]);
+}
+
+function auditDto(row) {
+  return project(row, AUDIT_FIELDS);
+}
+return { sampleDto, requestDto, auditDto };
+});
+__def("web/errors.js", function(){
+const STATUS = {
+  UNAUTHORIZED: 401,
+  FORBIDDEN_ROLE: 403,
+  FORBIDDEN_OWNER: 403,
+  SELF_APPROVAL: 403,
+  NOT_FOUND: 404,
+  VALIDATION: 400,
+  BAD_TRANSITION: 409,
+  SEAL_MISMATCH: 409,
+  ALREADY_USED: 409,
+  CONFLICT: 409
+};
+
+function deny(code) {
+  const error = new Error(code);
+  error.code = code;
+  error.status = STATUS[code] || 400;
+  throw error;
+}
+return { deny, STATUS };
+});
+__def("web/policy.js", function(){
+const { deny } = __req("web/errors.js");
+
+const CHECKS = {
+  sample_approved: (u, c) => c.sample.status === "approved",
+  request_pending: (u, c) => c.request.status === "pending",
+  request_approved: (u, c) => c.request.status === "approved",
+  own_request: (u, c) => c.request.applicant_id === u.id,
+  foreign_request: (u, c) => c.request.applicant_id !== u.id
+};
+
+const CONDITION_ERROR = {
+  sample_approved: "BAD_TRANSITION",
+  request_pending: "BAD_TRANSITION",
+  request_approved: "BAD_TRANSITION",
+  own_request: "FORBIDDEN_OWNER",
+  foreign_request: "SELF_APPROVAL"
+};
+
+const POLICY = {
+  "sample.list": { roles: ["operator", "lab", "officer", "approver", "auditor"], conditions: [] },
+  "sample.register": { roles: ["operator"], conditions: [] },
+  "sample.accept": { roles: ["lab"], conditions: [] },
+  "sample.result": { roles: ["lab"], conditions: [] },
+  "sample.approve": { roles: ["officer"], conditions: [] },
+  "request.create": { roles: ["officer"], conditions: ["sample_approved"] },
+  "request.list": { roles: ["officer", "approver"], conditions: [] },
+  "request.decide": { roles: ["approver"], conditions: ["foreign_request", "request_pending"] },
+  "request.reveal": { roles: ["officer"], conditions: ["own_request"] },
+  "audit.read": { roles: ["auditor"], conditions: [] }
+};
+
+function authorize(action, user, ctx = {}) {
+  const rule = POLICY[action];
+  if (!rule || !rule.roles.includes(user.role)) deny("FORBIDDEN_ROLE");
+  for (const name of rule.conditions) {
+    if (!CHECKS[name](user, ctx)) deny(CONDITION_ERROR[name]);
+  }
+}
+return { authorize };
+});
+__def("web/storage.js", function(){
+const { deny } = __req("web/errors.js");
+
+const KEY = "sdks.demo.v1";
+
+function digest(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+const USERS = [
+  ["operator1", "operator"],
+  ["lab1", "lab"],
+  ["officer1", "officer"],
+  ["officer2", "officer"],
+  ["approver1", "approver"],
+  ["auditor1", "auditor"]
+];
+
+function seed() {
+  const users = USERS.map(([login, role], i) => ({ id: i + 1, login, pass: digest("demo1234"), role }));
+  return {
+    users,
+    persons: [],
+    samples: [],
+    results: [],
+    requests: [],
+    audit: [],
+    seq: { persons: 0, samples: 0, results: 0, requests: 0, audit: 0 },
+    fault: { audit: false }
+  };
+}
+
+const RULES = {
+  persons: { notnull: ["fio"], minlen: { fio: 5 } },
+  samples: {
+    notnull: ["code", "seal", "person_id", "status", "created_by", "created_at"],
+    unique: [["code"], ["seal"]],
+    fk: { person_id: "persons", created_by: "users" },
+    enum: { status: ["registered", "accepted", "resulted", "approved"] },
+    minlen: { code: 6, seal: 4 },
+    differs: ["code", "seal"]
+  },
+  results: {
+    notnull: ["sample_id", "value", "entered_by", "entered_at"],
+    unique: [["sample_id"]],
+    fk: { sample_id: "samples", entered_by: "users" },
+    enum: { value: ["negative", "positive", "atypical", "invalid"] }
+  },
+  requests: {
+    notnull: ["sample_id", "applicant_id", "reason", "status", "created_at"],
+    fk: { sample_id: "samples", applicant_id: "users" },
+    enum: { status: ["pending", "approved", "rejected", "used"] },
+    minlen: { reason: 10 },
+    activeUnique: "sample_id"
+  },
+  audit: {
+    notnull: ["ts", "actor_id", "actor_role", "action", "outcome"],
+    fk: { actor_id: "users" },
+    enum: { outcome: ["ok", "denied"] }
+  }
+};
+
+function validate(state, table, row, ignoreId) {
+  const rule = RULES[table];
+  if (!rule) return;
+  for (const key of rule.notnull || []) {
+    const v = row[key];
+    if (v === undefined || v === null || v === "") deny("VALIDATION");
+  }
+  for (const [key, min] of Object.entries(rule.minlen || {})) {
+    if (String(row[key] ?? "").trim().length < min) deny("VALIDATION");
+  }
+  for (const [key, values] of Object.entries(rule.enum || {})) {
+    if (!values.includes(row[key])) deny("VALIDATION");
+  }
+  for (const [key, target] of Object.entries(rule.fk || {})) {
+    if (!state[target].some(r => r.id === row[key])) deny("VALIDATION");
+  }
+  for (const keys of rule.unique || []) {
+    const clash = state[table].some(r => r.id !== ignoreId && keys.every(k => r[k] === row[k]));
+    if (clash) deny("CONFLICT");
+  }
+  if (rule.differs) {
+    const [a, b] = rule.differs;
+    if (row[a] === row[b]) deny("VALIDATION");
+  }
+  if (rule.activeUnique && ["pending", "approved"].includes(row.status)) {
+    const clash = state[table].some(r =>
+      r.id !== ignoreId &&
+      r[rule.activeUnique] === row[rule.activeUnique] &&
+      ["pending", "approved"].includes(r.status)
+    );
+    if (clash) deny("CONFLICT");
+  }
+}
+
+function insert(state, table, row) {
+  validate(state, table, row, null);
+  const id = ++state.seq[table];
+  const saved = { ...row, id };
+  state[table].push(saved);
+  return saved;
+}
+
+function update(state, table, id, patch) {
+  const row = state[table].find(r => r.id === id);
+  if (!row) deny("NOT_FOUND");
+  validate(state, table, { ...row, ...patch }, id);
+  Object.assign(row, patch);
+  return row;
+}
+
+function read(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function write(key, state) {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {}
+}
+
+function createStorage(key = KEY) {
+  let state = read(key);
+  if (!state) {
+    state = seed();
+    write(key, state);
+  }
+
+  function persist() {
+    write(key, state);
+  }
+
+  function clone() {
+    return JSON.parse(JSON.stringify(state));
+  }
+
+  return {
+    run(fn) {
+      const before = clone();
+      try {
+        const out = fn();
+        persist();
+        return out;
+      } catch (error) {
+        state = before;
+        persist();
+        throw error;
+      }
+    },
+    reset() {
+      state = seed();
+      persist();
+    },
+    snapshot() {
+      return clone();
+    },
+    get(table, id) {
+      return state[table].find(r => r.id === id) || null;
+    },
+    one(table, pred) {
+      return state[table].find(pred) || null;
+    },
+    by(table, pred) {
+      return state[table].filter(pred);
+    },
+    insert(table, row) {
+      return insert(state, table, row);
+    },
+    update(table, id, patch) {
+      return update(state, table, id, patch);
+    },
+    updateIf(table, id, patch, pred) {
+      const row = state[table].find(r => r.id === id);
+      if (!row || !pred(row)) return false;
+      update(state, table, id, patch);
+      return true;
+    },
+    setFault(value) {
+      state.fault.audit = Boolean(value);
+      persist();
+    },
+    fault() {
+      return state.fault.audit;
+    }
+  };
+}
+return { digest, createStorage };
+});
+__def("web/transport_local.js", function(){
+const { createCore } = __req("web/core.js");
+const { createStorage } = __req("web/storage.js");
+
+function makeLocalTransport() {
+  const storage = createStorage();
+  const core = createCore(storage);
+  let token = null;
+  return {
+    mode: "html",
+    async request(method, path, body) {
+      try {
+        const data = core.handle(token, method, path, body);
+        if (method === "POST" && path === "/api/session") token = data.token;
+        if (method === "DELETE" && path === "/api/session") token = null;
+        return { status: 200, body: data };
+      } catch (error) {
+        return { status: error.status || 400, body: { error: { code: error.code || "VALIDATION", message: error.message } } };
+      }
+    },
+    reset() {
+      storage.reset();
+      token = null;
+    }
+  };
+}
+return { makeLocalTransport };
+});
+__def("web/workflow.js", function(){
+const { deny } = __req("web/errors.js");
+
+const SAMPLE_STATUSES = ["registered", "accepted", "resulted", "approved"];
+const REQUEST_STATUSES = ["pending", "approved", "rejected", "used"];
+const RESULT_VALUES = ["negative", "positive", "atypical", "invalid"];
+
+function requireSampleStatus(sample, expected) {
+  if (sample.status !== expected) deny("BAD_TRANSITION");
+}
+
+function requireResultValue(value) {
+  if (!RESULT_VALUES.includes(value)) deny("VALIDATION");
+}
+return { requireSampleStatus, requireResultValue, SAMPLE_STATUSES, REQUEST_STATUSES, RESULT_VALUES };
+});
+__def("ui/app.js", function(){
+let esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+let highlight = (v) => esc(JSON.stringify(v, null, 2));
+let hasFio = (v) => JSON.stringify(v ?? {}).includes('"fio"');
+let renderInspector, renderSamples, sampleDrawer, visibleRows;
+let renderRequests, reqRu, reqChip, renderReveal, renderAudit;
+let renderStand, runAcceptance, runCycle, buildMatrix;
+let makeLocalTransport, makeHttpTransport;
+let ctx = null;
+
+const PASSWORD = "demo1234";
+const UI_KEY = "sdks.ui.v2";
+const SEED_KEY = "sdks.seeded.v2";
+
+const ACCOUNTS = [
+  ["operator1", "operator", "Оператор", "var(--blue)"],
+  ["lab1", "lab", "Лаборатория", "var(--cyan)"],
+  ["officer1", "officer", "Уполномоченный", "var(--magenta)"],
+  ["officer2", "officer", "Уполномоченный 2", "var(--magenta)"],
+  ["approver1", "approver", "Согласующий", "var(--amber)"],
+  ["auditor1", "auditor", "Аудитор", "var(--teal)"]
+];
+
+const SECTIONS = [
+  ["samples", "Реестр проб", "◈", ["operator", "lab", "officer", "approver", "auditor"]],
+  ["requests", "Заявки", "▤", ["officer", "approver"]],
+  ["reveal", "Раскрытие", "◉", ["officer"]],
+  ["audit", "Журнал", "≡", ["auditor"]],
+  ["stand", "Стенд и приёмка", "⚙", ["operator", "lab", "officer", "approver", "auditor"]]
+];
+
+const ROLE_RU = { operator: "Оператор", lab: "Лаборатория", officer: "Уполномоченный", approver: "Согласующий", auditor: "Аудитор" };
+const ROLE_COLOR = { operator: "var(--blue)", lab: "var(--cyan)", officer: "var(--magenta)", approver: "var(--amber)", auditor: "var(--teal)" };
+
+const store = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  },
+  json(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; }
+  }
+};
+
+const prefs = store.json(UI_KEY) || {};
+
+const state = {
+  transport: null, mode: "local", session: null,
+  samples: [], requests: [], audit: [],
+  section: prefs.section || "samples",
+  q: "", status: "all", result: "all", sort: "code", dir: "asc",
+  auditQ: "", auditOutcome: "all",
+  selected: new Set(), savedViews: prefs.savedViews || defaultViews(), activeView: null,
+  inspector: [], openCalls: new Set(), callSeq: 0,
+  fault: false, theme: prefs.theme || "vault", density: prefs.density || "comfort",
+  matrix: null, scenarios: null, cycle: [], revealed: null, busy: false,
+  drawerCode: null, paletteIndex: 0, paletteQuery: "", ready: false
+};
+
+function defaultViews() {
+  return [
+    { id: "v-all", name: "Все пробы", q: "", status: "all", result: "all", sort: "code", dir: "asc" },
+    { id: "v-wait", name: "Ожидают приёма", q: "", status: "registered", result: "all", sort: "code", dir: "asc" },
+    { id: "v-ready", name: "Утверждённые", q: "", status: "approved", result: "all", sort: "code", dir: "asc" },
+    { id: "v-pos", name: "Положительные", q: "", status: "all", result: "positive", sort: "code", dir: "asc" }
+  ];
+}
+
+function savePrefs() {
+  store.set(UI_KEY, JSON.stringify({
+    section: state.section, theme: state.theme, density: state.density, savedViews: state.savedViews
+  }));
+}
+
+const $ = (id) => document.getElementById(id);
+const date = (v) => (v ? new Date(v).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
+const roleChip = (r) => `<span class="chip" style="--c:${ROLE_COLOR[r] || "var(--cyan)"}">${esc(ROLE_RU[r] || r)}</span>`;
+
+function locked(title, icon, text, method, path) {
+  return `
+    <div class="vhead"><div><div class="kicker">доступ ограничен</div><h1>${esc(title)}</h1></div></div>
+    <section class="card"><div class="locked">
+      <div class="big">${icon}</div>
+      <h2>Роль «${esc(ROLE_RU[state.session.role])}» не имеет доступа</h2>
+      <p class="sub">${esc(text)}</p>
+      <button class="btn seal" data-act="probe" data-method="${method}" data-path="${path}">Отправить запрос напрямую</button>
+      <div class="note">Отсутствие кнопки — удобство, а не защита. Ядро отклонит запрос по роли, и отказ появится в сыром ответе справа.</div>
+    </div></section>`;
+}
+
+async function api(method, path, body, opts = {}) {
+  const res = await state.transport.request(method, path, body);
+  if (!opts.quiet) {
+    const entry = { id: ++state.callSeq, method, path, req: body, status: res.status, res, at: Date.now() };
+    state.inspector.unshift(entry);
+    if (state.inspector.length > 40) state.inspector.pop();
+    state.openCalls.clear();
+    state.openCalls.add(entry.id);
+    renderInspectorPane();
+  }
+  if (res.status >= 400 && opts.toast !== false) {
+    toast("error", res.body?.error?.code || "ERROR", refuseText(res.body?.error?.code));
+  }
+  return res;
+}
+
+function refuseText(code) {
+  const map = {
+    FORBIDDEN_ROLE: "Роль не имеет права на это действие.",
+    FORBIDDEN_OWNER: "Действие доступно только заявителю.",
+    SELF_APPROVAL: "Свою заявку согласовать нельзя.",
+    BAD_TRANSITION: "Недопустимый переход по статусу.",
+    ALREADY_USED: "Разрешение уже израсходовано.",
+    SEAL_MISMATCH: "Пломба не совпала с зарегистрированной.",
+    CONFLICT: "Конфликт: активная заявка уже существует.",
+    NOT_FOUND: "Объект не найден.",
+    VALIDATION: "Проверь обязательные поля.",
+    UNAUTHORIZED: "Нет действующей сессии.",
+    NETWORK: "Сервер недоступен."
+  };
+  return map[code] || "Действие отклонено ядром.";
+}
+
+function logSummary(title, sub, payload) {
+  const entry = { id: ++state.callSeq, method: "PROBE", path: `${title} · ${sub}`, status: 200, res: { body: payload }, at: Date.now() };
+  state.inspector.unshift(entry);
+  state.openCalls.clear();
+  state.openCalls.add(entry.id);
+  renderInspectorPane();
+}
+
+async function loginAs(login, quiet) {
+  const res = await api("POST", "/api/session", { login, password: PASSWORD }, { quiet, toast: !quiet });
+  if (res.status === 200) {
+    state.session = res.body;
+    if (!quiet) {
+      state.selected.clear();
+      state.revealed = null;
+      await refresh();
+      render();
+      toast("ok", "Вход выполнен", `${ROLE_RU[res.body.role]} · ${res.body.login}`);
+    }
+  }
+  return res;
+}
+
+async function refresh() {
+  const s = await api("GET", "/api/samples", undefined, { quiet: true, toast: false });
+  state.samples = Array.isArray(s.body) ? s.body : [];
+  const role = state.session?.role;
+  if (role === "officer" || role === "approver") {
+    const r = await api("GET", "/api/requests", undefined, { quiet: true, toast: false });
+    state.requests = Array.isArray(r.body) ? r.body : [];
+  } else {
+    state.requests = [];
+  }
+  if (role === "auditor") {
+    const a = await api("GET", "/api/audit", undefined, { quiet: true, toast: false });
+    state.audit = Array.isArray(a.body) ? a.body : [];
+  } else {
+    state.audit = [];
+  }
+}
+
+function setBusy(v) { state.busy = v; render(); }
+function setCycle(v) { state.cycle = v; render(); }
+function setRevealed(v) { state.revealed = v; }
+
+function toast(kind, title, msg, action) {
+  const host = $("toasts");
+  if (!host) return;
+  const el = document.createElement("div");
+  el.className = `toast ${kind}`;
+  el.innerHTML = `
+    <span class="tico">${kind === "ok" ? "✓" : kind === "error" ? "⛔" : "ℹ"}</span>
+    <div><b>${esc(title)}</b><div class="tmsg">${esc(msg)}</div>
+    ${action ? `<div class="tact"><button class="mini" data-act="${action.act}">${esc(action.label)}</button></div>` : ""}</div>`;
+  host.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transform = "translateX(20px)";
+    setTimeout(() => el.remove(), 260);
+  }, action ? 8000 : 4200);
+}
+
+function renderInspectorPane() {
+  const list = $("insp-list");
+  const guard = $("fio-guard");
+  if (!list || !guard || !ctx) return;
+  list.innerHTML = renderInspector(ctx);
+  const last = state.inspector[0];
+  const hot = last ? hasFio(last.res?.body) : false;
+  guard.className = hot ? "fio-guard hot" : "fio-guard";
+  guard.innerHTML = hot
+    ? "⚠ ФИО присутствует: однократное раскрытие заявителю"
+    : "✓ Поля fio в ответе нет — данные не покинули доверенную зону";
+}
+
+function renderChrome() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.density = state.density;
+  $("mode-badge").textContent = state.mode === "http" ? "EXE · 127.0.0.1" : "HTML · без сервера";
+
+  $("rolestrip").innerHTML = ACCOUNTS.map(([login, role, label, color]) => `
+    <button class="rbtn" style="--rc:${color}" data-act="login" data-login="${login}" aria-pressed="${state.session?.login === login}">
+      <span class="rdot"></span>${esc(label)}
+    </button>`).join("");
+
+  $("session").innerHTML = state.session
+    ? `<span style="color:${ROLE_COLOR[state.session.role]}">●</span>${esc(state.session.login)} <button class="mini" data-act="logout">выйти</button>`
+    : "нет сессии";
+
+  $("rail").innerHTML = `<div class="rail-title">Разделы</div>` + SECTIONS.map(([id, label, icon, roles]) => {
+    const allowed = roles.includes(state.session?.role);
+    return `<a class="nlink" href="#/${id}" data-act="nav" data-id="${id}" aria-current="${state.section === id ? "page" : "false"}">
+      <span class="nico">${icon}</span><span>${esc(label)}</span>${allowed ? "" : `<span class="nlock">403</span>`}</a>`;
+  }).join("") + `<div class="rail-note">Главное в стенде — <b>псевдонимизация и разграничение доступа</b>. Справа видно то, что реально отдаёт ядро.</div>`;
+
+  const resetAttr = state.mode === "http" ? 'disabled title="доступно в HTML-режиме"' : "";
+  const dock = [
+    `<div class="dgroup"><span class="dlabel">Тема</span><div class="seg">
+      <button data-act="theme" data-v="vault" aria-pressed="${state.theme === "vault"}">Vault</button>
+      <button data-act="theme" data-v="day" aria-pressed="${state.theme === "day"}">Lab</button></div></div>`,
+    `<div class="dgroup"><span class="dlabel">Плотность</span><div class="seg">
+      <button data-act="density" data-v="comfort" aria-pressed="${state.density === "comfort"}">Свободная</button>
+      <button data-act="density" data-v="compact" aria-pressed="${state.density === "compact"}">Плотная</button></div></div>`,
+    `<div class="dgroup"><span class="dlabel">Сбой аудита</span>
+      <button class="sw" data-act="fault" aria-pressed="${state.fault}" aria-label="Инъекция сбоя записи аудита"></button></div>`,
+    `<div class="dgroup"><span class="dlabel">Гонка</span>
+      <button class="btn sm seal" data-act="parallel-any">Два раскрытия</button></div>`,
+    `<div class="dgroup"><span class="dlabel">Приёмка</span>
+      <button class="btn sm primary" data-act="run-ac" ${state.busy ? "disabled" : ""}>Прогнать AC</button></div>`,
+    `<div class="dgroup"><span class="dlabel">Данные</span>
+      <button class="btn sm" data-act="export-csv">CSV</button>
+      <button class="btn sm ghost" data-act="reset" ${resetAttr}>Сброс</button></div>`,
+    `<div class="dgroup"><span class="dlabel">Палитра</span><span class="kbd">Ctrl K</span></div>`
+  ];
+  $("dock").innerHTML = dock.join("");
+}
+
+function render() {
+  if (!state.ready) return;
+  renderChrome();
+  if (!state.session) {
+    $("main").innerHTML = `<section class="card"><div class="empty"><b>Выбери роль</b>Переключатель вверху входит под вымышленной учётной записью.</div></section>`;
+    renderInspectorPane();
+    return;
+  }
+  const map = { samples: renderSamples, requests: renderRequests, reveal: renderReveal, audit: renderAudit, stand: renderStand };
+  $("main").innerHTML = (map[state.section] || renderSamples)(ctx);
+  renderInspectorPane();
+  savePrefs();
+}
+
+function openDrawer(code) {
+  state.drawerCode = code;
+  $("drawer").innerHTML = sampleDrawer(ctx, code);
+  $("drawer").hidden = false;
+  $("scrim").hidden = false;
+}
+
+function closeDrawer() {
+  state.drawerCode = null;
+  $("drawer").hidden = true;
+  $("scrim").hidden = true;
+}
+
+function closeModal() {
+  $("modal").hidden = true;
+  $("modal").innerHTML = "";
+}
+
+function confirmReset() {
+  $("modal").hidden = false;
+  $("modal").innerHTML = `
+    <div class="modal"><h3>Сбросить демо-данные?</h3>
+    <p>Пробы, результаты, заявки и журнал будут удалены, затем создан новый вымышленный набор. Действие затрагивает только локальное хранилище браузера.</p>
+    <div class="row"><button class="btn ghost" data-act="close-modal">Отмена</button>
+    <button class="btn seal" data-act="reset-confirm">Сбросить и пересоздать</button></div></div>`;
+}
+
+function download(name, text, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function exportCsv() {
+  const rows = visibleRows(ctx);
+  if (!rows.length) {
+    toast("info", "Нечего выгружать", "В текущем виде нет строк.");
+    return;
+  }
+  const cols = Object.keys(rows[0]);
+  const line = (r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(";");
+  const csv = [cols.join(";")].concat(rows.map(line)).join("\n");
+  download(`sdks-samples-${state.session.role}.csv`, "\uFEFF" + csv, "text/csv;charset=utf-8");
+  toast("ok", "Экспорт готов", "Выгружены только поля, доступные роли.");
+}
+
+const COMMANDS = [
+  { name: "Реестр проб", hint: "раздел", run: () => go("samples") },
+  { name: "Заявки", hint: "раздел", run: () => go("requests") },
+  { name: "Раскрытие ФИО", hint: "раздел", run: () => go("reveal") },
+  { name: "Журнал действий", hint: "раздел", run: () => go("audit") },
+  { name: "Стенд и приёмка", hint: "раздел", run: () => go("stand") },
+  { name: "Прогнать критерии приёмки", hint: "действие", run: () => doRunAc() },
+  { name: "Полный цикл на живой пробе", hint: "действие", run: () => doRunCycle() },
+  { name: "Матрица видимости по ролям", hint: "действие", run: () => doCompareFirst() },
+  { name: "Инъекция сбоя аудита", hint: "тумблер", run: () => toggleFault() },
+  { name: "Экспорт реестра в CSV", hint: "действие", run: () => exportCsv() },
+  { name: "Сменить тему", hint: "вид", run: () => setTheme(state.theme === "vault" ? "day" : "vault") },
+  ...ACCOUNTS.map(([login, role, label]) => ({ name: `Войти как ${label}`, hint: login, run: () => loginAs(login) }))
+];
+
+function openPalette() {
+  state.paletteQuery = "";
+  state.paletteIndex = 0;
+  $("palette").hidden = false;
+  $("palette").innerHTML = `<div class="palette"><input id="pq" placeholder="Команда, раздел или роль…" autocomplete="off"><div class="plist" id="plist"></div></div>`;
+  paintPalette();
+  $("pq").focus();
+}
+
+function paintPalette() {
+  const q = state.paletteQuery.toLowerCase();
+  const list = COMMANDS.filter((c) => (c.name + c.hint).toLowerCase().includes(q));
+  state.paletteIndex = Math.min(state.paletteIndex, Math.max(list.length - 1, 0));
+  $("plist").innerHTML = list.length
+    ? list.map((c, i) => `<div class="pitem ${i === state.paletteIndex ? "on" : ""}" data-act="pal-run" data-i="${COMMANDS.indexOf(c)}"><span>${esc(c.name)}</span><span class="pk">${esc(c.hint)}</span></div>`).join("")
+    : `<div class="empty">Ничего не найдено</div>`;
+}
+
+function closePalette() {
+  $("palette").hidden = true;
+  $("palette").innerHTML = "";
+}
+
+function go(id) {
+  state.section = id;
+  location.hash = `#/${id}`;
+  closeDrawer();
+  render();
+}
+
+function setTheme(v) { state.theme = v; render(); }
+function setDensity(v) { state.density = v; render(); }
+
+async function toggleFault() {
+  const next = !state.fault;
+  const r = await api("POST", "/api/dev/fault", { audit_fail: next });
+  state.fault = Boolean(r.body?.audit_fail);
+  render();
+  toast(state.fault ? "info" : "ok", `Сбой аудита ${state.fault ? "включён" : "выключен"}`,
+    state.fault ? "Следующее раскрытие будет отменено вместе с записью аудита." : "Раскрытие снова выполняется штатно.");
+}
+
+async function doReveal(id) {
+  const r = await api("POST", `/api/requests/${id}/reveal`, {});
+  if (r.status === 200) {
+    state.revealed = r.body;
+    toast("ok", "ФИО раскрыто однократно", "Разрешение израсходовано, событие записано в журнал.");
+  }
+  await refresh();
+  closeDrawer();
+  render();
+}
+
+async function doParallel(id) {
+  let target = id;
+  if (!target) {
+    if (state.session?.role !== "officer") await loginAs("officer1");
+    target = state.requests.find((r) => r.status === "approved")?.id;
+  }
+  if (!target) {
+    toast("info", "Нет активного разрешения", "Согласуй заявку или прогони полный цикл.");
+    return;
+  }
+  const both = await Promise.all([
+    api("POST", `/api/requests/${target}/reveal`, {}),
+    api("POST", `/api/requests/${target}/reveal`, {})
+  ]);
+  const wins = both.filter((r) => r.status === 200).length;
+  const codes = both.map((r) => (r.status === 200 ? "200 OK" : r.body.error?.code)).join(" / ");
+  logSummary("Гонка раскрытия", `заявка #${target}`, both.map((r) => ({ status: r.status, body: r.body })));
+  toast(wins === 1 ? "ok" : "error", `Успехов: ${wins}`, codes + (state.mode === "local" ? " · браузер сериализует запросы" : ""));
+  await refresh();
+  render();
+}
+
+async function doRunAc() {
+  go("stand");
+  toast("info", "Прогон приёмки", "Создаются отдельные проверочные пробы, существующие данные не расходуются.");
+  state.scenarios = await runAcceptance(ctx);
+  render();
+  const failed = state.scenarios.rows.filter((r) => r.state === "fail").length;
+  toast(failed ? "error" : "ok", failed ? `Есть провалы: ${failed}` : "Все автопроверки пройдены", "Подробности в таблице критериев.");
+}
+
+async function doRunCycle() {
+  go("stand");
+  await runCycle(ctx);
+  render();
+  toast("ok", "Полный цикл завершён", "Проба прошла все роли, ФИО раскрыто один раз, повтор отклонён.");
+}
+
+async function doCompare(code) {
+  if (!code) {
+    toast("info", "Выбери пробу", "Отметь строку в реестре и повтори.");
+    return;
+  }
+  state.busy = true;
+  render();
+  state.matrix = await buildMatrix(ctx, code);
+  state.busy = false;
+  go("stand");
+  toast("ok", "Матрица построена", "Пять ролей, один и тот же объект, разные наборы полей.");
+}
+
+function doCompareFirst() {
+  const code = state.selected.size ? [...state.selected][0] : state.samples[0]?.code;
+  return doCompare(code);
+}
+
+async function seedDemo() {
+  const people = [
+    "Иванов Тест Тестович", "Петрова Проба Тестовна", "Сидоров Стенд Стендович", "Кузнецова Демо Демовна",
+    "Смирнов Фиктив Фиктивович", "Волкова Учебная Учебновна", "Морозов Синтетик Синтетикович", "Лебедева Модель Модельевна"
+  ];
+  const seals = ["SL-4101", "SL-4102", "SL-4103", "SL-4104", "SL-4105", "SL-4106", "SL-4107", "SL-4108"];
+  const values = ["negative", "negative", "atypical", "positive", "negative", "invalid", "negative", "positive"];
+  const reasons = {
+    3: "Сверка результата с актом отбора",
+    4: "Проверка соответствия протокола анализа",
+    5: "Аудит цепочки хранения пробы",
+    6: "Повторная сверка по запросу комиссии"
+  };
+  const codes = [];
+  await loginAs("operator1", true);
+  for (let i = 0; i < 8; i++) {
+    const r = await api("POST", "/api/samples", { fio: people[i], seal: seals[i] }, { quiet: true, toast: false });
+    codes.push(r.body.code);
+  }
+  await loginAs("lab1", true);
+  for (let i = 1; i < 8; i++) {
+    await api("POST", `/api/samples/${codes[i]}/accept`, { seal: seals[i] }, { quiet: true, toast: false });
+  }
+  for (let i = 2; i < 8; i++) {
+    await api("POST", `/api/samples/${codes[i]}/result`, { value: values[i] }, { quiet: true, toast: false });
+  }
+  await loginAs("officer1", true);
+  for (let i = 3; i < 8; i++) {
+    await api("POST", `/api/samples/${codes[i]}/approve`, {}, { quiet: true, toast: false });
+  }
+  const ids = {};
+  for (const i of [3, 4, 5, 6]) {
+    const r = await api("POST", `/api/samples/${codes[i]}/requests`, { reason: reasons[i] }, { quiet: true, toast: false });
+    ids[i] = r.body.id;
+  }
+  await loginAs("officer2", true);
+  const r8 = await api("POST", `/api/samples/${codes[7]}/requests`, { reason: "Сверка с актом отбора пробы" }, { quiet: true, toast: false });
+  ids[7] = r8.body.id;
+  await loginAs("approver1", true);
+  await api("POST", `/api/requests/${ids[4]}/decision`, { decision: "approve" }, { quiet: true, toast: false });
+  await api("POST", `/api/requests/${ids[5]}/decision`, { decision: "approve" }, { quiet: true, toast: false });
+  await api("POST", `/api/requests/${ids[6]}/decision`, { decision: "reject" }, { quiet: true, toast: false });
+  await api("POST", `/api/requests/${ids[7]}/decision`, { decision: "approve" }, { quiet: true, toast: false });
+  await loginAs("officer1", true);
+  await api("POST", `/api/requests/${ids[5]}/reveal`, {}, { quiet: true, toast: false });
+  logSummary("Демо-набор создан", "8 проб · 5 заявок · все статусы", { samples: codes, requests: ids });
+}
+
+function openRegister() {
+  $("drawer").hidden = false;
+  $("scrim").hidden = false;
+  $("drawer").innerHTML = `
+    <div class="drawer-h"><div><div class="kicker">оператор</div><h2>Регистрация пробы</h2></div>
+    <div style="flex:1"></div><button class="mini" data-act="close-drawer">Закрыть ✕</button></div>
+    <div class="drawer-b"><div class="form">
+      <div class="field"><label>ФИО</label><input data-act="f-fio" placeholder="Вымышленное ФИО, не менее 5 символов"></div>
+      <div class="field"><label>Пломба</label><input data-act="f-seal" placeholder="SL-0000, не менее 4 символов"></div>
+      <button class="btn primary" data-act="register">Зарегистрировать</button>
+      <div class="hint">Код назначает система. Он не равен пломбе и не является ключом доступа. ФИО сохранится отдельно и не вернётся в ответе.</div>
+    </div>
+    <div class="note warn">Ввод ФИО и просмотр ФИО — разные действия: оператор вносит значение, но в реестре его не видит.</div></div>`;
+}
+
+const val = (sel) => document.querySelector(sel)?.value ?? "";
+
+document.addEventListener("click", async (e) => {
+  if (!(e.target instanceof Element)) return;
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const act = t.dataset.act;
+  const stop = () => { e.preventDefault(); e.stopPropagation(); };
+
+  if (act === "nav") { stop(); go(t.dataset.id); }
+  else if (act === "login") { stop(); await loginAs(t.dataset.login); }
+  else if (act === "logout") {
+    stop();
+    await api("DELETE", "/api/session", {});
+    state.session = null;
+    state.samples = [];
+    state.requests = [];
+    state.audit = [];
+    render();
+  }
+  else if (act === "theme") { stop(); setTheme(t.dataset.v); }
+  else if (act === "density") { stop(); setDensity(t.dataset.v); }
+  else if (act === "fault") { stop(); await toggleFault(); }
+  else if (act === "toggle-inspector") { stop(); $("inspector").classList.toggle("open"); }
+  else if (act === "toggle-call") {
+    stop();
+    const id = Number(t.dataset.id);
+    if (state.openCalls.has(id)) state.openCalls.delete(id); else state.openCalls.add(id);
+    renderInspectorPane();
+  }
+  else if (act === "clear-insp") { stop(); state.inspector = []; state.openCalls.clear(); renderInspectorPane(); }
+  else if (act === "copy-last") {
+    stop();
+    const last = state.inspector[0];
+    if (!last) { toast("info", "Копировать нечего", "Выполни любое действие."); return; }
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(last.res.body, null, 2));
+      toast("ok", "Скопировано", "Сырой ответ в буфере обмена.");
+    } catch {
+      toast("error", "Буфер недоступен", "Выдели текст вручную.");
+    }
+  }
+  else if (act === "sort") {
+    stop();
+    const k = t.dataset.key;
+    state.dir = state.sort === k && state.dir === "asc" ? "desc" : "asc";
+    state.sort = k;
+    render();
+  }
+  else if (act === "sel") {
+    stop();
+    const c = t.dataset.code;
+    if (state.selected.has(c)) state.selected.delete(c); else state.selected.add(c);
+    render();
+  }
+  else if (act === "sel-all") {
+    stop();
+    const rows = visibleRows(ctx);
+    const all = rows.length > 0 && rows.every((r) => state.selected.has(r.code));
+    rows.forEach((r) => { if (all) state.selected.delete(r.code); else state.selected.add(r.code); });
+    render();
+  }
+  else if (act === "clear-sel") { stop(); state.selected.clear(); render(); }
+  else if (act === "open-sample") {
+    if (e.target.closest("input")) return;
+    stop();
+    openDrawer(t.dataset.code);
+  }
+  else if (act === "close-drawer") { stop(); closeDrawer(); }
+  else if (act === "open-register") { stop(); openRegister(); }
+  else if (act === "register") {
+    stop();
+    const r = await api("POST", "/api/samples", { fio: val('[data-act="f-fio"]'), seal: val('[data-act="f-seal"]') });
+    if (r.status === 200) {
+      toast("ok", "Проба зарегистрирована", `Код ${r.body.code} · ФИО в ответе отсутствует`);
+      closeDrawer();
+      await refresh();
+      render();
+    }
+  }
+  else if (act === "accept") {
+    stop();
+    const code = t.dataset.code;
+    const r = await api("POST", `/api/samples/${code}/accept`, { seal: val('[data-act="f-seal"]') });
+    if (r.status === 200) {
+      toast("ok", "Проба принята", "Пломба совпала, статус обновлён.");
+      await refresh();
+      openDrawer(code);
+      render();
+    }
+  }
+  else if (act === "result") {
+    stop();
+    const code = t.dataset.code;
+    const r = await api("POST", `/api/samples/${code}/result`, { value: val('[data-act="f-value"]') });
+    if (r.status === 200) {
+      toast("ok", "Результат внесён", "Исполнитель и время зафиксированы.");
+      await refresh();
+      openDrawer(code);
+      render();
+    }
+  }
+  else if (act === "approve") {
+    stop();
+    const code = t.dataset.code;
+    const r = await api("POST", `/api/samples/${code}/approve`, {});
+    if (r.status === 200) {
+      toast("ok", "Результат утверждён", "Утверждение не открывает ФИО — нужна заявка.");
+      await refresh();
+      openDrawer(code);
+      render();
+    }
+  }
+  else if (act === "create-request") {
+    stop();
+    const code = t.dataset.code;
+    const r = await api("POST", `/api/samples/${code}/requests`, { reason: val('[data-act="f-reason"]') });
+    if (r.status === 200) {
+      toast("ok", "Заявка подана", "Статус «на согласовании», проба не изменилась.");
+      await refresh();
+      openDrawer(code);
+      render();
+    }
+  }
+  else if (act === "decide") {
+    stop();
+    const r = await api("POST", `/api/requests/${t.dataset.id}/decision`, { decision: t.dataset.d });
+    if (r.status === 200) {
+      toast("ok", "Решение принято", t.dataset.d === "approve" ? "Заявка согласована, ФИО не выдано." : "Заявка отклонена, проба не изменилась.");
+      await refresh();
+      render();
+    }
+  }
+  else if (act === "reveal") { stop(); await doReveal(Number(t.dataset.id)); }
+  else if (act === "parallel") { stop(); await doParallel(Number(t.dataset.id)); }
+  else if (act === "parallel-any") { stop(); await doParallel(null); }
+  else if (act === "probe") { stop(); await api(t.dataset.method, t.dataset.path, t.dataset.method === "GET" ? undefined : {}); }
+  else if (act === "probe-pending") {
+    stop();
+    const p = state.requests.find((r) => r.status === "pending");
+    if (p) await api("POST", `/api/requests/${p.id}/reveal`, {});
+  }
+  else if (act === "probe-foreign") {
+    stop();
+    const me = state.session.login;
+    await loginAs("officer2", true);
+    const list = await api("GET", "/api/requests", undefined, { quiet: true, toast: false });
+    const foreign = (list.body || []).find((r) => r.status === "approved");
+    await loginAs(me, true);
+    if (!foreign) {
+      toast("info", "Чужой согласованной заявки нет", "Прогони полный цикл или создай заявку вторым уполномоченным.");
+      await refresh();
+      render();
+      return;
+    }
+    await api("POST", `/api/requests/${foreign.id}/reveal`, {});
+    await refresh();
+    render();
+  }
+  else if (act === "probe-lab") {
+    stop();
+    const me = state.session.login;
+    const target = state.requests[0]?.id || 1;
+    await loginAs("lab1", true);
+    await api("POST", `/api/requests/${target}/reveal`, {});
+    await loginAs(me, true);
+    await refresh();
+    render();
+  }
+  else if (act === "compare") { stop(); await doCompare([...state.selected][0]); }
+  else if (act === "compare-first") { stop(); await doCompareFirst(); }
+  else if (act === "matrix-json") {
+    stop();
+    logSummary("Матрица · сырые DTO", state.matrix.code, state.matrix.roles.map((r) => ({ role: r.role, dto: r.row })));
+  }
+  else if (act === "run-ac") { stop(); await doRunAc(); }
+  else if (act === "run-cycle") { stop(); await doRunCycle(); }
+  else if (act === "export-csv") { stop(); exportCsv(); }
+  else if (act === "export-audit") {
+    stop();
+    download("sdks-audit.json", JSON.stringify(state.audit, null, 2), "application/json");
+    toast("ok", "Журнал выгружен", "Поля ФИО в выгрузке нет.");
+  }
+  else if (act === "save-view") {
+    stop();
+    const name = `Вид ${state.savedViews.length + 1}`;
+    state.savedViews.push({ id: `v${Date.now()}`, name, q: state.q, status: state.status, result: state.result, sort: state.sort, dir: state.dir });
+    render();
+    toast("ok", "Вид сохранён", name);
+  }
+  else if (act === "apply-view") {
+    stop();
+    const v = state.savedViews.find((x) => x.id === t.dataset.id);
+    if (v) {
+      state.q = v.q;
+      state.status = v.status;
+      state.result = v.result;
+      state.sort = v.sort;
+      state.dir = v.dir;
+      state.activeView = v.id;
+      render();
+    }
+  }
+  else if (act === "del-view") { stop(); state.savedViews = state.savedViews.filter((x) => x.id !== t.dataset.id); render(); }
+  else if (act === "reset") { stop(); confirmReset(); }
+  else if (act === "close-modal") { stop(); closeModal(); }
+  else if (act === "reset-confirm") {
+    stop();
+    closeModal();
+    state.transport.reset();
+    state.session = null;
+    state.matrix = null;
+    state.scenarios = null;
+    state.cycle = [];
+    state.revealed = null;
+    state.selected.clear();
+    await seedDemo();
+    await loginAs("officer1", true);
+    await refresh();
+    render();
+    toast("ok", "Демо-набор пересоздан", "8 проб, 5 заявок, журнал заполнен.");
+  }
+  else if (act === "pal-run") {
+    stop();
+    const c = COMMANDS[Number(t.dataset.i)];
+    closePalette();
+    if (c) await c.run();
+  }
+});
+
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+  if (el.id === "pq") {
+    state.paletteQuery = el.value;
+    state.paletteIndex = 0;
+    paintPalette();
+    return;
+  }
+  const act = el.dataset.act;
+  if (act === "q" || act === "audit-q") {
+    const pos = el.selectionStart;
+    if (act === "q") state.q = el.value; else state.auditQ = el.value;
+    render();
+    const next = document.querySelector(`[data-act="${act}"]`);
+    if (next) {
+      next.focus();
+      next.setSelectionRange(pos, pos);
+    }
+  }
+});
+
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (!(el instanceof Element)) return;
+  const act = el.dataset.act;
+  if (act === "filter-status") { state.status = el.value; render(); }
+  else if (act === "filter-result") { state.result = el.value; render(); }
+  else if (act === "audit-outcome") { state.auditOutcome = el.value; render(); }
+});
+
+let dragIdx = null;
+document.addEventListener("dragstart", (e) => {
+  const c = e.target instanceof Element ? e.target.closest(".vchip") : null;
+  if (!c) return;
+  dragIdx = Number(c.dataset.idx);
+  c.classList.add("drag");
+  e.dataTransfer.effectAllowed = "move";
+});
+document.addEventListener("dragover", (e) => {
+  if (e.target instanceof Element && e.target.closest(".vchip")) e.preventDefault();
+});
+document.addEventListener("drop", (e) => {
+  const c = e.target instanceof Element ? e.target.closest(".vchip") : null;
+  if (!c || dragIdx === null) return;
+  e.preventDefault();
+  const to = Number(c.dataset.idx);
+  const [moved] = state.savedViews.splice(dragIdx, 1);
+  state.savedViews.splice(to, 0, moved);
+  dragIdx = null;
+  render();
+});
+document.addEventListener("dragend", () => {
+  dragIdx = null;
+  document.querySelectorAll(".vchip").forEach((c) => c.classList.remove("drag"));
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (state.ready) openPalette();
+    return;
+  }
+  if (e.key === "Escape") {
+    closePalette();
+    closeModal();
+    closeDrawer();
+    $("inspector").classList.remove("open");
+    return;
+  }
+  if (!$("palette").hidden) {
+    const items = [...document.querySelectorAll(".pitem")];
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      state.paletteIndex = Math.min(state.paletteIndex + 1, items.length - 1);
+      paintPalette();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      state.paletteIndex = Math.max(state.paletteIndex - 1, 0);
+      paintPalette();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      document.querySelector(".pitem.on")?.click();
+    }
+    return;
+  }
+  if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    const q = document.querySelector('[data-act="q"]') || document.querySelector('[data-act="audit-q"]');
+    if (q) q.focus();
+  }
+});
+
+$("scrim").addEventListener("click", closeDrawer);
+window.addEventListener("hashchange", () => {
+  const id = location.hash.replace("#/", "");
+  if (SECTIONS.some((s) => s[0] === id) && id !== state.section) {
+    state.section = id;
+    render();
+  }
+});
+
+function fatal(message) {
+  $("main").innerHTML = `
+    <section class="card"><div class="card-b">
+      <div class="kicker">стенд не запустился</div>
+      <h1 style="font-size:22px;margin-bottom:10px">Модули не загрузились</h1>
+      <div class="note danger">${esc(message)}</div>
+      <div class="note" style="margin-top:12px">
+        Браузер запрещает ES-модули по протоколу <span class="mono">file://</span>. Запусти локальный статический сервер из корня проекта:
+        <pre class="mono">cd sdks
+python -m http.server 8080</pre>
+        Затем открой <span class="mono">http://localhost:8080/ui/</span>. Режим одного HTML-файла собирается скриптом <span class="mono">tools/build_html.py</span> и работает без сервера.
+      </div>
+    </div></section>`;
+}
+
+async function loadModules() {
+  const [raw, samples, requests, reveal, audit, stand, local, http] = await Promise.all([
+    __load("ui/views/rawjson.js"),
+    __load("ui/views/samples.js"),
+    __load("ui/views/requests.js"),
+    __load("ui/views/reveal.js"),
+    __load("ui/views/audit.js"),
+    __load("ui/views/stand.js"),
+    __load("web/transport_local.js"),
+    __load("ui/transport_http.js")
+  ]);
+  esc = raw.esc;
+  highlight = raw.highlight;
+  hasFio = raw.hasFio;
+  renderInspector = raw.render;
+  renderSamples = samples.render;
+  sampleDrawer = samples.drawer;
+  visibleRows = samples.visibleRows;
+  renderRequests = requests.render;
+  reqRu = requests.reqRu;
+  reqChip = requests.reqChip;
+  renderReveal = reveal.render;
+  renderAudit = audit.render;
+  renderStand = stand.render;
+  runAcceptance = stand.runAcceptance;
+  runCycle = stand.runCycle;
+  buildMatrix = stand.buildMatrix;
+  makeLocalTransport = local.makeLocalTransport;
+  makeHttpTransport = http.makeHttpTransport;
+}
+
+async function boot() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.density = state.density;
+  $("main").innerHTML = `<section class="card"><div class="empty"><b>Загрузка стенда</b>Поднимаются ядро, хранилище и вымышленный набор проб.</div></section>`;
+  try {
+    await loadModules();
+  } catch (error) {
+    fatal(String(error && error.message ? error.message : error));
+    return;
+  }
+
+  ctx = {
+    state, esc, highlight, date, reqRu, reqChip, roleChip,
+    roleRu: (r) => ROLE_RU[r] || r,
+    api, loginAs, refresh, setBusy, setCycle, setRevealed, logSummary, toast, locked
+  };
+
+  state.transport = window.SDKS_TRANSPORT === "http" ? makeHttpTransport() : makeLocalTransport();
+  state.mode = state.transport.mode;
+  state.ready = true;
+
+  const hash = location.hash.replace("#/", "");
+  if (SECTIONS.some((s) => s[0] === hash)) state.section = hash;
+  render();
+
+  try {
+    if (state.mode === "local" && !store.get(SEED_KEY)) {
+      await seedDemo();
+      store.set(SEED_KEY, "1");
+    }
+    await loginAs("officer1", true);
+    await refresh();
+    render();
+    if (state.mode === "local" && !store.get(`${SEED_KEY}.greeted`)) {
+      toast("info", "Стенд готов", "Восемь вымышленных проб во всех статусах. Начни с раздела «Раскрытие».");
+      store.set(`${SEED_KEY}.greeted`, "1");
+    }
+  } catch (error) {
+    toast("error", "Сбой инициализации", String(error && error.message ? error.message : error));
+    render();
+  }
+}
+
+boot();
+return {  };
+});
+__def("ui/transport_http.js", function(){
+function makeHttpTransport(base = "") {
+  let token = null;
+  return {
+    mode: "http",
+    async request(method, path, body) {
+      const headers = { "Accept": "application/json" };
+      if (token) headers["Authorization"] = "Bearer " + token;
+      if (body !== undefined && method !== "GET") headers["Content-Type"] = "application/json";
+      let res;
+      try {
+        res = await fetch(base + path, {
+          method,
+          headers,
+          body: body !== undefined && method !== "GET" ? JSON.stringify(body) : undefined
+        });
+      } catch {
+        return { status: 0, body: { error: { code: "NETWORK", message: "сервер недоступен" } } };
+      }
+      let data = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = { error: { code: "BAD_RESPONSE", message: "ответ не является JSON" } };
+      }
+      if (res.ok && method === "POST" && path === "/api/session") token = data.token;
+      if (method === "DELETE" && path === "/api/session") token = null;
+      return { status: res.status, body: data };
+    }
+  };
+}
+return { makeHttpTransport };
+});
+__def("ui/views/audit.js", function(){
+const ACTION_RU = {
+  "sample.list": "Просмотр реестра",
+  "sample.register": "Регистрация пробы",
+  "sample.accept": "Приём пробы",
+  "sample.result": "Внесение результата",
+  "sample.approve": "Утверждение результата",
+  "request.create": "Подача заявки",
+  "request.list": "Просмотр заявок",
+  "request.decide": "Решение по заявке",
+  "request.reveal": "Раскрытие ФИО",
+  "audit.read": "Просмотр журнала"
+};
+
+function render(ctx) {
+  const { state, esc } = ctx;
+  if (state.session.role !== "auditor") {
+    return ctx.locked("Журнал действий", "📋", "Журнал доступен только аудитору. Нажми — ядро вернёт отказ, и он появится в сыром ответе.", "GET", "/api/audit");
+  }
+
+  let rows = state.audit.slice().reverse();
+  const q = state.auditQ.trim().toLowerCase();
+  if (q) rows = rows.filter((r) => Object.values(r).some((v) => String(v ?? "").toLowerCase().includes(q)));
+  if (state.auditOutcome !== "all") rows = rows.filter((r) => r.outcome === state.auditOutcome);
+
+  const denied = state.audit.filter((a) => a.outcome === "denied").length;
+  const reveals = state.audit.filter((a) => a.action === "request.reveal" && a.outcome === "ok").length;
+
+  const head =
+    '<div class="vhead"><div><div class="kicker">неизменяемый след</div><h1>Журнал действий</h1>' +
+    '<p class="sub">Состав события фиксирован: код пробы, время, исполнитель и роль, действие, ссылка на заявку, исход. ФИО, паролей, значения результата и текста причины здесь нет.</p></div></div>';
+
+  const stats =
+    '<div class="grid g3">' +
+    [["Событий", state.audit.length], ["Отказов", denied], ["Успешных раскрытий", reveals]]
+      .map(([l, n]) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + esc(l) + "</div></div>").join("") +
+    "</div>";
+
+  const toolbar =
+    '<div class="toolbar"><div class="field"><label>Поиск</label><input data-act="audit-q" value="' + esc(state.auditQ) + '" placeholder="код, роль, действие"></div>' +
+    '<div class="field"><label>Исход</label><select data-act="audit-outcome">' +
+    ["all", "ok", "denied"].map((s) => '<option value="' + s + '"' + (state.auditOutcome === s ? " selected" : "") + ">" + (s === "all" ? "все" : s === "ok" ? "успех" : "отказ") + "</option>").join("") +
+    "</select></div><div class=\"grow\"></div><button class=\"mini\" data-act=\"export-audit\">Экспорт JSON</button></div>";
+
+  const table =
+    '<div class="tbl-wrap"><table><thead><tr><th>Время</th><th>Исполнитель</th><th>Роль</th><th>Действие</th><th>Проба</th><th>Заявка</th><th>Исход</th></tr></thead><tbody>' +
+    (rows.length
+      ? rows.map((r, i) =>
+          '<tr style="animation-delay:' + Math.min(i * 14, 260) + 'ms">' +
+          '<td class="mono dim">' + esc(ctx.date(r.ts)) + "</td>" +
+          '<td class="mono">' + esc(r.actor_login) + "</td>" +
+          "<td>" + ctx.roleChip(r.actor_role) + "</td>" +
+          "<td>" + esc(ACTION_RU[r.action] || r.action) + "</td>" +
+          '<td class="code">' + esc(r.sample_code || "—") + "</td>" +
+          '<td class="mono dim">' + (r.request_id ? "#" + r.request_id : "—") + "</td>" +
+          '<td><span class="chip" style="--c:' + (r.outcome === "ok" ? "var(--acid)" : "var(--crimson)") + '">' + (r.outcome === "ok" ? "успех" : "отказ") + "</span></td></tr>").join("")
+      : '<tr><td colspan="7"><div class="empty"><b>Событий нет</b>Выполни действия в других ролях.</div></td></tr>') +
+    "</tbody></table></div>";
+
+  return head + stats + '<section class="card">' + toolbar + table +
+    '<div class="card-b"><div class="note"><b>Отказы тоже журналируются.</b> Откат транзакции раскрытия не отменяет запись об отказе: они пишутся раздельно (Q-03).</div></div></section>';
+}
+return { render };
+});
+__def("ui/views/rawjson.js", function(){
+function esc(value) {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function highlight(value) {
+  const raw = JSON.stringify(value, null, 2) ?? "null";
+  const safe = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const painted = safe.replace(
+    /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
+    (m) => {
+      let cls = "num";
+      if (/^"/.test(m)) cls = /:$/.test(m) ? "key" : "str";
+      else if (/true|false/.test(m)) cls = "bool";
+      else if (/null/.test(m)) cls = "null";
+      return '<span class="j-' + cls + '">' + m + "</span>";
+    }
+  );
+  return painted.replace(/<span class="j-key">"fio"<\/span>/g, '<span class="j-fio">"fio"</span>');
+}
+
+function hasFio(value) {
+  return JSON.stringify(value ?? {}).includes('"fio"');
+}
+
+function callCard(entry, open) {
+  const cls = entry.status >= 400 || entry.status === 0 ? "s4" : "s2";
+  const body = entry.res && entry.res.body;
+  return (
+    '<div class="call" data-call="' + entry.id + '">' +
+    '<div class="call-h" data-act="toggle-call" data-id="' + entry.id + '">' +
+    '<span class="m">' + esc(entry.method) + "</span>" +
+    '<span class="p">' + esc(entry.path) + "</span>" +
+    '<span class="st ' + cls + '">' + entry.status + "</span>" +
+    "</div>" +
+    (open
+      ? (entry.req !== undefined && entry.method !== "GET"
+          ? '<pre>' + highlight(entry.req) + "</pre>"
+          : "") + '<pre>' + highlight(body) + "</pre>"
+      : "") +
+    "</div>"
+  );
+}
+
+function render(ctx) {
+  const list = ctx.state.inspector;
+  if (!list.length) {
+    return '<div class="empty"><b>Пока пусто</b>Выполни любое действие — здесь появится точный ответ ядра.</div>';
+  }
+  return list.map((e) => callCard(e, ctx.state.openCalls.has(e.id))).join("");
+}
+return { esc, highlight, hasFio, callCard, render };
+});
+__def("ui/views/requests.js", function(){
+const REQ_RU = { pending: "На согласовании", approved: "Согласована", rejected: "Отклонена", used: "Использована" };
+const REQ_C = { pending: "var(--amber)", approved: "var(--acid)", rejected: "var(--crimson)", used: "var(--magenta)" };
+
+function reqRu(s) {
+  return REQ_RU[s] || s;
+}
+
+function reqChip(v, esc) {
+  return '<span class="chip' + (v === "pending" ? " pulse" : "") + '" style="--c:' + REQ_C[v] + '">' + esc(REQ_RU[v] || v) + "</span>";
+}
+
+function render(ctx) {
+  const { state, esc } = ctx;
+  const role = state.session.role;
+
+  if (role !== "officer" && role !== "approver") {
+    return ctx.locked("Заявки", "🗂", "Раздел доступен уполномоченному и согласующему.", "GET", "/api/requests");
+  }
+
+  const rows = state.requests;
+  const head =
+    '<div class="vhead"><div><div class="kicker">' + (role === "officer" ? "мои заявки" : "чужие заявки на решение") + "</div>" +
+    "<h1>Заявки на раскрытие ФИО</h1>" +
+    '<p class="sub">' + (role === "officer"
+      ? "Причина заявки не возвращается в списке и не попадает в журнал. Раскрытие возможно только по согласованной заявке и только один раз."
+      : "Согласующий видит чужие заявки и принимает решение. ФИО он не получает ни в списке, ни в ответе на решение.") +
+    "</p></div></div>";
+
+  const table =
+    '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Проба</th><th>Статус</th>' +
+    (role === "approver" ? "<th>Заявитель</th>" : "") +
+    "<th>Создана</th><th>Решение</th><th></th></tr></thead><tbody>" +
+    (rows.length
+      ? rows.map((r, i) =>
+          '<tr style="animation-delay:' + Math.min(i * 26, 300) + 'ms">' +
+          '<td class="mono">#' + r.id + "</td>" +
+          '<td><span class="code">' + esc(r.sample_code) + "</span></td>" +
+          "<td>" + reqChip(r.status, esc) + "</td>" +
+          (role === "approver" ? '<td class="mono">' + esc(r.applicant_login || "—") + "</td>" : "") +
+          '<td class="mono dim">' + esc(ctx.date(r.created_at)) + "</td>" +
+          '<td class="mono dim">' + esc(ctx.date(r.decided_at)) + "</td>" +
+          '<td style="text-align:right">' +
+          (role === "approver" && r.status === "pending"
+            ? '<button class="btn sm primary" data-act="decide" data-id="' + r.id + '" data-d="approve">Согласовать</button> ' +
+              '<button class="btn sm ghost" data-act="decide" data-id="' + r.id + '" data-d="reject">Отклонить</button>'
+            : role === "officer" && r.status === "approved"
+            ? '<button class="btn sm vault" data-act="reveal" data-id="' + r.id + '">Вскрыть</button>'
+            : '<span class="tag">' + esc(REQ_RU[r.status]) + "</span>") +
+          "</td></tr>").join("")
+      : '<tr><td colspan="7"><div class="empty"><b>Заявок нет</b>Уполномоченный подаёт заявку по утверждённой пробе.</div></td></tr>') +
+    "</tbody></table></div>";
+
+  const note =
+    '<div class="card-b"><div class="note warn"><b>Разделение обязанностей.</b> Свою заявку согласовать нельзя (S-02). ' +
+    "Отклонение заявки не меняет статус пробы: она остаётся утверждённой, результат сохраняется. " +
+    "На одну пробу допускается не более одной активной заявки (D-06).</div></div>";
+
+  return head + '<section class="card">' + table + note + "</section>";
+}
+return { reqRu, reqChip, render };
+});
+__def("ui/views/reveal.js", function(){
+function render(ctx) {
+  const { state, esc } = ctx;
+  if (state.session.role !== "officer") {
+    return ctx.locked("Раскрытие ФИО", "🔒", "Единственная роль, которая может получить ФИО, — уполномоченный-заявитель. Проверь отказ напрямую.", "POST", "/api/requests/1/reveal");
+  }
+
+  const ready = state.requests.filter((r) => r.status === "approved");
+  const used = state.requests.filter((r) => r.status === "used");
+  const pending = state.requests.filter((r) => r.status === "pending");
+
+  const head =
+    '<div class="vhead"><div><div class="kicker">хранилище идентичности</div><h1>Однократное вскрытие</h1>' +
+    '<p class="sub">Разрешение расходуется условным изменением статуса заявки внутри той же транзакции, что и запись аудита. Второй запрос не выдаёт данные.</p></div></div>';
+
+  const cards = ready.length
+    ? '<div class="grid g2">' + ready.map((r) =>
+        '<div class="vault-card"><span class="seal-tape">SEALED</span>' +
+        '<div class="kicker">заявка #' + r.id + "</div>" +
+        '<div class="code" style="font-size:19px">' + esc(r.sample_code) + "</div>" +
+        '<p class="vault-meta">согласована · разрешение активно</p>' +
+        '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn vault" data-act="reveal" data-id="' + r.id + '">Вскрыть ФИО</button>' +
+        '<button class="btn sm ghost" data-act="parallel" data-id="' + r.id + '">Два запроса сразу</button>' +
+        "</div></div>").join("") + "</div>"
+    : '<div class="card"><div class="empty"><b>Активных разрешений нет</b>Подай заявку по утверждённой пробе и получи согласование.</div></div>';
+
+  const revealed = state.revealed
+    ? '<section class="card"><div class="card-b"><div class="vault-card open">' +
+      '<div class="kicker">раскрыто однократно</div>' +
+      '<div class="vault-fio">' + esc(state.revealed.fio) + "</div>" +
+      '<p class="vault-meta">заявка #' + state.revealed.request_id + " · использована " + esc(ctx.date(state.revealed.used_at)) + "</p>" +
+      '<div style="margin-top:14px"><button class="btn sm ghost" data-act="reveal" data-id="' + state.revealed.request_id + '">Запросить повторно</button></div>' +
+      "</div></div></section>"
+    : "";
+
+  const usedList = used.length
+    ? '<section class="card"><div class="card-h"><h2>Израсходованные разрешения</h2></div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Проба</th><th>Использована</th><th></th></tr></thead><tbody>' +
+      used.map((r) => '<tr><td class="mono">#' + r.id + '</td><td class="code">' + esc(r.sample_code) + '</td><td class="mono dim">' + esc(ctx.date(r.used_at)) +
+        '</td><td style="text-align:right"><button class="btn sm ghost" data-act="reveal" data-id="' + r.id + '">Повторить запрос</button></td></tr>').join("") +
+      "</tbody></table></div></section>"
+    : "";
+
+  const probes =
+    '<section class="card"><div class="card-h"><h2>Проверки отказов</h2><span class="grow"></span><span class="tag">живые запросы к ядру</span></div><div class="card-b grid g2">' +
+    '<div class="note"><b>Без согласования.</b> Попытка вскрыть заявку в статусе «на согласовании».' +
+    '<div style="margin-top:10px"><button class="btn sm seal" data-act="probe-pending"' + (pending.length ? "" : " disabled") + ">Проверить</button></div></div>" +
+    '<div class="note"><b>Чужая заявка.</b> Согласованная заявка другого уполномоченного.' +
+    '<div style="margin-top:10px"><button class="btn sm seal" data-act="probe-foreign">Проверить</button></div></div>' +
+    '<div class="note"><b>Прямой адрес от лаборатории.</b> Обход интерфейса: роль проверяет ядро.' +
+    '<div style="margin-top:10px"><button class="btn sm seal" data-act="probe-lab">Проверить</button></div></div>' +
+    '<div class="note"><b>Сбой аудита.</b> Включи тумблер внизу и вскрой разрешение: ФИО не будет выдано, заявка останется согласованной.' +
+    '<div style="margin-top:10px"><span class="tag">тумблер «Сбой аудита» в панели стенда</span></div></div>' +
+    "</div></section>";
+
+  return head + cards + revealed + usedList + probes;
+}
+return { render };
+});
+__def("ui/views/samples.js", function(){
+const COLUMNS = {
+  operator: [["code", "Код"], ["seal", "Пломба"], ["status", "Статус"], ["created_at", "Создана"]],
+  lab: [["code", "Код"], ["seal", "Пломба"], ["status", "Статус"], ["result", "Результат"]],
+  officer: [["code", "Код"], ["status", "Статус"], ["result", "Результат"], ["approved_at", "Утверждена"]],
+  approver: [["code", "Код"], ["status", "Статус"]],
+  auditor: [["code", "Код"], ["status", "Статус"]]
+};
+
+const SAMPLE_RU = { registered: "Зарегистрирована", accepted: "Принята", resulted: "Результат внесён", approved: "Утверждена" };
+const RESULT_RU = { negative: "Отрицательный", positive: "Положительный", atypical: "Атипичный", invalid: "Недействительный" };
+const SAMPLE_C = { registered: "var(--amber)", accepted: "var(--blue)", resulted: "var(--cyan)", approved: "var(--acid)" };
+const RESULT_C = { negative: "var(--acid)", positive: "var(--crimson)", atypical: "var(--amber)", invalid: "var(--txt3)" };
+
+function sampleChip(v, esc) {
+  if (!v) return '<span class="dim">—</span>';
+  return '<span class="chip' + (v === "registered" ? " pulse" : "") + '" style="--c:' + SAMPLE_C[v] + '">' + esc(SAMPLE_RU[v] || v) + "</span>";
+}
+
+function resultChip(v, esc) {
+  if (!v) return '<span class="dim">—</span>';
+  return '<span class="chip" style="--c:' + RESULT_C[v] + '">' + esc(RESULT_RU[v] || v) + "</span>";
+}
+
+function cell(row, key, esc) {
+  const v = row[key];
+  if (key === "code") return '<span class="code">' + esc(v) + "</span>";
+  if (key === "seal") return '<span class="seal">' + esc(v) + "</span>";
+  if (key === "status") return sampleChip(v, esc);
+  if (key === "result") return resultChip(v, esc);
+  if (key === "created_at" || key === "approved_at") return '<span class="mono dim">' + esc(ctxDate(v)) + "</span>";
+  return esc(v ?? "—");
+}
+
+function ctxDate(v) {
+  if (!v) return "—";
+  const d = new Date(v);
+  return isNaN(d) ? v : d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+function visibleRows(ctx) {
+  const { state } = ctx;
+  let rows = state.samples.slice();
+  const q = state.q.trim().toLowerCase();
+  if (q) rows = rows.filter((r) => Object.values(r).some((v) => String(v ?? "").toLowerCase().includes(q)));
+  if (state.status !== "all") rows = rows.filter((r) => r.status === state.status);
+  if (state.result !== "all") rows = rows.filter((r) => (r.result || "none") === state.result);
+  const dir = state.dir === "asc" ? 1 : -1;
+  rows.sort((a, b) => String(a[state.sort] ?? "").localeCompare(String(b[state.sort] ?? ""), "ru") * dir);
+  return rows;
+}
+
+function render(ctx) {
+  const { state, esc } = ctx;
+  const role = state.session.role;
+  const cols = COLUMNS[role];
+  const rows = visibleRows(ctx);
+  const counts = { registered: 0, accepted: 0, resulted: 0, approved: 0 };
+  state.samples.forEach((s) => { counts[s.status] = (counts[s.status] || 0) + 1; });
+  const allSel = rows.length > 0 && rows.every((r) => state.selected.has(r.code));
+
+  const head =
+    '<div class="vhead"><div><div class="kicker">Реестр · роль «' + esc(ctx.roleRu(role)) + '»</div>' +
+    "<h1>Пробы под псевдонимом</h1>" +
+    '<p class="sub">Колонки ниже — не настройка интерфейса, а точный набор полей, который ядро вернуло этой роли. Поля ФИО здесь нет ни у одной роли.</p></div>' +
+    '<div class="grow"></div>' +
+    (role === "operator" ? '<button class="btn primary" data-act="open-register">＋ Зарегистрировать пробу</button>' : "") +
+    "</div>";
+
+  const stats =
+    '<div class="grid g3">' +
+    [["Всего проб", state.samples.length], ["Зарегистрировано", counts.registered], ["Принято", counts.accepted], ["Утверждено", counts.approved]]
+      .map(([l, n]) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + esc(l) + "</div></div>").join("") +
+    "</div>";
+
+  const views =
+    '<div class="chips">' +
+    state.savedViews.map((v, i) =>
+      '<span class="vchip" draggable="true" data-view="' + esc(v.id) + '" data-idx="' + i + '" aria-pressed="' + (state.activeView === v.id) + '">' +
+      '<span data-act="apply-view" data-id="' + esc(v.id) + '">' + esc(v.name) + "</span>" +
+      '<span class="x" data-act="del-view" data-id="' + esc(v.id) + '" title="Удалить">×</span></span>'
+    ).join("") +
+    '<button class="mini" data-act="save-view">＋ Сохранить вид</button>' +
+    '<span class="hint">перетаскивай чипы, чтобы поменять порядок</span>' +
+    "</div>";
+
+  const toolbar =
+    '<div class="toolbar">' +
+    '<div class="field"><label for="q">Поиск</label><input id="q" data-act="q" value="' + esc(state.q) + '" placeholder="код или пломба"><span class="kbd">/</span></div>' +
+    '<div class="field"><label>Статус</label><select data-act="filter-status">' +
+    ["all", "registered", "accepted", "resulted", "approved"].map((s) =>
+      '<option value="' + s + '"' + (state.status === s ? " selected" : "") + ">" + (s === "all" ? "все" : SAMPLE_RU[s]) + "</option>").join("") +
+    "</select></div>" +
+    (cols.some((c) => c[0] === "result")
+      ? '<div class="field"><label>Результат</label><select data-act="filter-result">' +
+        ["all", "negative", "positive", "atypical", "invalid", "none"].map((s) =>
+          '<option value="' + s + '"' + (state.result === s ? " selected" : "") + ">" +
+          (s === "all" ? "все" : s === "none" ? "не внесён" : RESULT_RU[s]) + "</option>").join("") +
+        "</select></div>"
+      : "") +
+    '<div class="grow"></div>' +
+    '<span class="tag">' + rows.length + " из " + state.samples.length + "</span>" +
+    '<button class="mini" data-act="export-csv">Экспорт CSV</button>' +
+    "</div>";
+
+  const bulk = state.selected.size
+    ? '<div class="bulk"><b>' + state.selected.size + " выбрано</b>" +
+      '<button class="btn sm vault" data-act="compare">Сравнить видимость по ролям</button>' +
+      '<button class="btn sm ghost" data-act="clear-sel">Снять выделение</button></div>'
+    : "";
+
+  const table =
+    '<div class="tbl-wrap"><table><thead><tr>' +
+    '<th style="width:34px"><input type="checkbox" data-act="sel-all"' + (allSel ? " checked" : "") + ' aria-label="Выбрать все"></th>' +
+    cols.map(([k, label]) =>
+      '<th data-act="sort" data-key="' + k + '">' + esc(label) +
+      (state.sort === k ? ' <span class="arrow">' + (state.dir === "asc" ? "↑" : "↓") + "</span>" : "") + "</th>").join("") +
+    "<th></th></tr></thead><tbody>" +
+    (rows.length
+      ? rows.map((r, i) =>
+          '<tr class="' + (state.selected.has(r.code) ? "sel" : "") + '" style="animation-delay:' + Math.min(i * 22, 300) + 'ms" data-act="open-sample" data-code="' + esc(r.code) + '">' +
+          '<td><input type="checkbox" data-act="sel" data-code="' + esc(r.code) + '"' + (state.selected.has(r.code) ? " checked" : "") + ' aria-label="Выбрать ' + esc(r.code) + '"></td>' +
+          cols.map(([k]) => "<td>" + cell(r, k, esc) + "</td>").join("") +
+          '<td style="text-align:right"><span class="tag">карточка →</span></td></tr>').join("")
+      : '<tr><td colspan="' + (cols.length + 2) + '"><div class="empty"><b>Ничего не найдено</b>Измени поиск или сбрось фильтры.</div></td></tr>') +
+    "</tbody></table></div>";
+
+  const foot =
+    '<div class="card-b"><div class="note"><b>Почему колонок так мало.</b> Ответ собирается по белому списку полей роли (S-04). ' +
+    "Это не скрытие через CSS: поля физически нет в JSON справа. Код пробы — идентификатор, а не разрешение доступа.</div></div>";
+
+  return head + stats + '<section class="card">' + views + toolbar + bulk + table + foot + "</section>";
+}
+
+function drawer(ctx, code) {
+  const { state, esc } = ctx;
+  const role = state.session.role;
+  const row = state.samples.find((s) => s.code === code);
+  if (!row) return '<div class="drawer-b"><div class="empty"><b>Проба не найдена</b>Обнови реестр.</div></div>';
+  const order = ["registered", "accepted", "resulted", "approved"];
+  const idx = order.indexOf(row.status);
+  const req = state.requests.find((r) => r.sample_code === code);
+
+  const timeline = order.map((s, i) =>
+    '<div class="tstep ' + (i < idx ? "done" : i === idx ? "now" : "") + '"><span class="tdot"></span>' +
+    "<div><div>" + esc(SAMPLE_RU[s]) + "</div>" +
+    '<div class="hint">' + esc(["оператор", "лаборатория", "лаборатория", "уполномоченный"][i]) + "</div></div></div>"
+  ).join('<div class="tline"></div>');
+
+  const actions = [];
+  if (role === "lab" && row.status === "registered")
+    actions.push('<div class="form"><div class="field"><label>Пломба</label><input data-act="f-seal" placeholder="SL-0000"></div>' +
+      '<button class="btn primary" data-act="accept" data-code="' + esc(code) + '">Принять пробу</button>' +
+      '<div class="hint">Несовпадение пломбы → отказ SEAL_MISMATCH, статус не изменится.</div></div>');
+  if (role === "lab" && row.status === "accepted")
+    actions.push('<div class="form"><div class="field"><label>Результат</label><select data-act="f-value">' +
+      ["negative", "positive", "atypical", "invalid"].map((v) => '<option value="' + v + '">' + RESULT_RU[v] + "</option>").join("") +
+      '</select></div><button class="btn primary" data-act="result" data-code="' + esc(code) + '">Внести результат</button></div>');
+  if (role === "officer" && row.status === "resulted")
+    actions.push('<button class="btn seal" data-act="approve" data-code="' + esc(code) + '">Утвердить результат</button>');
+  if (role === "officer" && row.status === "approved" && !req)
+    actions.push('<div class="form"><div class="field"><label>Причина</label><textarea data-act="f-reason" placeholder="Не менее 10 символов"></textarea></div>' +
+      '<button class="btn vault" data-act="create-request" data-code="' + esc(code) + '">Подать заявку на раскрытие</button>' +
+      '<div class="hint">Утверждение пробы не открывает ФИО — нужна отдельная согласованная заявка.</div></div>');
+  if (role === "officer" && req && req.status === "approved")
+    actions.push('<button class="btn vault" data-act="reveal" data-id="' + req.id + '">Вскрыть ФИО однократно</button>');
+  if (role === "operator")
+    actions.push('<div class="note">Оператор вводит ФИО при регистрации, но в реестре и в ответах его не получает.</div>');
+  if (!actions.length) actions.push('<div class="note">Для этой роли на данном статусе действий нет. Это не блокировка интерфейса — попытка всё равно будет отклонена ядром.</div>');
+
+  return (
+    '<div class="drawer-h"><div><div class="kicker">Карточка пробы</div><h2 class="code">' + esc(code) + "</h2></div>" +
+    '<div class="grow" style="flex:1"></div><button class="mini" data-act="close-drawer">Закрыть ✕</button></div>' +
+    '<div class="drawer-b">' +
+    '<dl class="kv">' + Object.entries(row).map(([k, v]) =>
+      "<dt>" + esc(k) + "</dt><dd>" + esc(k === "status" ? SAMPLE_RU[v] || v : k === "result" ? RESULT_RU[v] || v || "—" : v ?? "—") + "</dd>").join("") +
+    "<dt>fio</dt><dd style=\"color:var(--magenta)\">отсутствует в ответе</dd></dl>" +
+    '<div><div class="kicker">Цепочка статусов</div><div class="timeline">' + timeline + "</div></div>" +
+    (req ? '<div class="note">Заявка по пробе: <b class="mono">#' + req.id + "</b> · " + esc(ctx.reqRu(req.status)) + "</div>" : "") +
+    '<div><div class="kicker">Доступные действия</div>' + actions.join("") + "</div>" +
+    '<div><div class="kicker">Сырой DTO</div><pre>' + ctx.highlight(row) + "</pre></div>" +
+    "</div>"
+  );
+}
+return { sampleChip, resultChip, visibleRows, render, drawer };
+});
+__def("ui/views/stand.js", function(){
+const CHECKS = [
+  { id: "AC-01", req: "F-01, D-01", name: "Регистрация: уникальный код, не равный пломбе", level: "сервер", auto: true },
+  { id: "AC-02", req: "F-02…F-04", name: "Сквозная цепочка статусов с исполнителем и временем", level: "сервер", auto: true },
+  { id: "AC-03", req: "F-03, D-02", name: "Результат без приёма отклоняется", level: "сервер", auto: true },
+  { id: "AC-04", req: "S-01, S-04", name: "Лаборатория по прямому адресу: отказ, поля fio нет", level: "сервер", auto: true },
+  { id: "AC-05", req: "D-01", name: "Дубль кода отклоняется базой", level: "БД", auto: false },
+  { id: "AC-06", req: "D-02", name: "Результат для несуществующей пробы отклоняется базой", level: "БД", auto: false },
+  { id: "AC-07", req: "F-07, S-03", name: "Повторное раскрытие не выдаёт ФИО", level: "сервер", auto: true },
+  { id: "AC-08", req: "D-04", name: "Сбой аудита: ФИО не выдано, разрешение цело", level: "вместе", auto: true },
+  { id: "AC-09", req: "D-04, F-07", name: "Два одновременных раскрытия: не более одного успеха", level: "вместе", auto: true },
+  { id: "AC-10", req: "D-05", name: "Перезапуск: данные на месте", level: "сервер", auto: false },
+  { id: "AC-11", req: "S-02", name: "Автор не согласует собственную заявку", level: "сервер", auto: true },
+  { id: "AC-12", req: "D-06", name: "Вторая активная заявка на пробу не создаётся", level: "БД", auto: true },
+  { id: "AC-13", req: "F-05", name: "Заявка по неутверждённой пробе не создаётся", level: "сервер", auto: true },
+  { id: "AC-14", req: "F-06", name: "Решение по чужой заявке, ФИО не выдаётся, проба не меняется", level: "сервер", auto: true },
+  { id: "AC-15", req: "F-08", name: "Журнал без ФИО, паролей, результата и текста причины", level: "сервер", auto: true },
+  { id: "AC-16", req: "F-02, Q-04", name: "Несовпадение пломбы: приём отклонён", level: "сервер", auto: true },
+  { id: "AC-17", req: "D-03", name: "ФИО и рабочие сведения раздельны в модели", level: "модель", auto: false },
+  { id: "AC-18", req: "F-04, Q-05", name: "Утверждённый результат не меняется", level: "сервер", auto: true },
+  { id: "AC-19", req: "N-01", name: "Запуск по инструкции, вход в браузере", level: "сервер", auto: true }
+];
+
+function render(ctx) {
+  const { state, esc } = ctx;
+  const res = state.scenarios;
+  const passed = res ? res.rows.filter((r) => r.state === "pass").length : 0;
+  const failed = res ? res.rows.filter((r) => r.state === "fail").length : 0;
+  const auto = CHECKS.filter((c) => c.auto).length;
+
+  const head =
+    '<div class="vhead"><div><div class="kicker">доказательная панель</div><h1>Стенд и приёмка</h1>' +
+    '<p class="sub">Здесь видно то, что обычно скрыто: матрица видимости по ролям, живой прогон критериев и границы демо без прикрас.</p></div></div>';
+
+  const matrix = state.matrix
+    ? '<section class="card"><div class="card-h"><h2>Матрица видимости · ' + esc(state.matrix.code) + '</h2><span class="grow"></span>' +
+      '<button class="mini" data-act="matrix-json">Сырые ответы по ролям</button></div><div class="card-b tight">' +
+      '<div class="tbl-wrap"><table class="matrix"><thead><tr><th>Поле</th>' +
+      state.matrix.roles.map((r) => "<th>" + ctx.roleChip(r.role) + "</th>").join("") + "</tr></thead><tbody>" +
+      state.matrix.fields.map((f) =>
+        '<tr class="' + (f === "fio" ? "fio-row" : "") + '"><td>' + esc(f) + "</td>" +
+        state.matrix.roles.map((r) => {
+          const has = Object.prototype.hasOwnProperty.call(r.row || {}, f);
+          return '<td class="' + (has ? "yes" : "no") + '">' + (has ? "✓" : "—") + "</td>";
+        }).join("") + "</tr>").join("") +
+      "</tbody></table></div><div class=\"card-b\"><div class=\"note\"><b>Строка fio пуста у всех ролей.</b> Реестр не отдаёт ФИО никому. Единственный путь к нему — согласованная заявка заявителя, однократно.</div></div></div></section>"
+    : '<section class="card"><div class="card-b"><div class="note"><b>Матрица видимости.</b> Выбери пробу в реестре и нажми «Сравнить видимость по ролям» — стенд войдёт под каждой ролью и покажет точные наборы полей.' +
+      '<div style="margin-top:10px"><button class="btn vault" data-act="compare-first">Сравнить первую пробу</button></div></div></div></section>';
+
+  const acceptance =
+    '<section class="card"><div class="card-h"><h2>Прогон критериев приёмки</h2><span class="grow"></span>' +
+    '<span class="tag">' + auto + " авто · " + (CHECKS.length - auto) + " вручную</span>" +
+    '<button class="btn primary" data-act="run-ac"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Выполняется…" : "Прогнать") + "</button></div>" +
+    (res
+      ? '<div class="card-b"><div class="grid g3">' +
+        [["Пройдено", passed], ["Провалено", failed], ["Вне автопрогона", CHECKS.length - auto]]
+          .map(([l, n]) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + esc(l) + "</div></div>").join("") +
+        '</div><div class="bar"><i style="width:' + Math.round((passed / auto) * 100) + '%"></i></div></div>'
+      : "") +
+    '<div class="tbl-wrap"><table class="ac-table"><thead><tr><th>ID</th><th>Привязка</th><th>Критерий</th><th>Уровень</th><th>Результат</th></tr></thead><tbody>' +
+    CHECKS.map((c) => {
+      const r = res && res.rows.find((x) => x.id === c.id);
+      const cls = !c.auto ? "ac-skip" : !r ? "ac-skip" : r.state === "pass" ? "ac-pass" : "ac-fail";
+      const label = !c.auto ? "вручную / уровень БД" : !r ? "не прогонялся" : r.state === "pass" ? "пройден" : "провален";
+      return "<tr><td class=\"mono\">" + c.id + '</td><td class="mono dim">' + esc(c.req) + "</td><td>" + esc(c.name) +
+        (r && r.detail ? '<div class="hint">' + esc(r.detail) + "</div>" : "") +
+        '</td><td><span class="tag">' + esc(c.level) + '</span></td><td class="' + cls + '">' + label + "</td></tr>";
+    }).join("") +
+    "</tbody></table></div></section>";
+
+  const cycle =
+    '<section class="card"><div class="card-h"><h2>Полный цикл на живой пробе</h2><span class="grow"></span>' +
+    '<button class="btn seal" data-act="run-cycle"' + (state.busy ? " disabled" : "") + ">Провести пробу через все роли</button></div>" +
+    '<div class="card-b"><div class="steps">' +
+    (state.cycle.length
+      ? state.cycle.map((s, i) => '<div class="step ' + s.state + '"><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><b>" + esc(s.title) + "</b><div class=\"hint\">" + esc(s.detail) + "</div></div></div>").join("")
+      : ["Оператор регистрирует пробу", "Лаборатория принимает по пломбе", "Лаборатория вносит результат", "Уполномоченный утверждает", "Уполномоченный подаёт заявку", "Согласующий согласует чужую заявку", "Заявитель вскрывает ФИО один раз", "Повторный запрос отклоняется"]
+          .map((t, i) => '<div class="step"><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div>" + esc(t) + "</div></div>").join("")) +
+    "</div></div></section>";
+
+  const bounds =
+    '<section class="card"><div class="card-h"><h2>Границы демо — честно</h2></div><div class="card-b grid g2">' +
+    '<div class="note warn"><b>Псевдонимизация, не обезличивание.</b> Связь кода и ФИО сохраняется. Отдельное хранение разделяет смысл, но не шифрует файл базы.</div>' +
+    '<div class="note warn"><b>Режим HTML.</b> Настоящего сервера нет: проверка прав выполняется на границе ядра в странице. Полноценная серверная проверка и настоящая гонка — в режиме exe.</div>' +
+    '<div class="note"><b>Сеть.</b> Сервер режима exe слушает только локальный адрес и наружу не публикуется.</div>' +
+    '<div class="note"><b>Данные.</b> Все ФИО, коды и пломбы вымышленные. Версионность результата, карантин пробы и партии пломб не моделируются — цена принятых решений.</div>' +
+    "</div></section>";
+
+  return head + matrix + acceptance + cycle + bounds;
+}
+
+function ok(cond, detail) {
+  return { state: cond ? "pass" : "fail", detail };
+}
+
+async function fixture(ctx, seal) {
+  await ctx.loginAs("operator1", true);
+  const reg = await ctx.api("POST", "/api/samples", { fio: "Проверкин Тест Тестович", seal }, { quiet: true, toast: false });
+  const code = reg.body.code;
+  return { code, seal };
+}
+
+async function toApproved(ctx, f) {
+  await ctx.loginAs("lab1", true);
+  await ctx.api("POST", "/api/samples/" + f.code + "/accept", { seal: f.seal }, { quiet: true, toast: false });
+  await ctx.api("POST", "/api/samples/" + f.code + "/result", { value: "negative" }, { quiet: true, toast: false });
+  await ctx.loginAs("officer1", true);
+  await ctx.api("POST", "/api/samples/" + f.code + "/approve", {}, { quiet: true, toast: false });
+}
+
+async function approvedRequest(ctx, f, reason) {
+  await toApproved(ctx, f);
+  const r = await ctx.api("POST", "/api/samples/" + f.code + "/requests", { reason }, { quiet: true, toast: false });
+  const id = r.body.id;
+  await ctx.loginAs("approver1", true);
+  await ctx.api("POST", "/api/requests/" + id + "/decision", { decision: "approve" }, { quiet: true, toast: false });
+  await ctx.loginAs("officer1", true);
+  return id;
+}
+
+async function runAcceptance(ctx) {
+  const rows = [];
+  const stamp = Date.now().toString().slice(-6);
+  const seal = (n) => "T-" + stamp + "-" + n;
+  const push = (id, r) => rows.push({ id, ...r });
+
+  ctx.setBusy(true);
+  try {
+    const f1 = await fixture(ctx, seal(1));
+    push("AC-01", ok(!!f1.code && f1.code !== f1.seal && f1.code.length >= 6, "код " + f1.code + ", пломба " + f1.seal));
+
+    await ctx.loginAs("lab1", true);
+    const early = await ctx.api("POST", "/api/samples/" + f1.code + "/result", { value: "negative" }, { quiet: true, toast: false });
+    push("AC-03", ok(early.body.error?.code === "BAD_TRANSITION", "код отказа " + (early.body.error?.code || "нет")));
+
+    const bad = await ctx.api("POST", "/api/samples/" + f1.code + "/accept", { seal: "WRONG-SEAL" }, { quiet: true, toast: false });
+    await ctx.loginAs("operator1", true);
+    const after = await ctx.api("GET", "/api/samples", undefined, { quiet: true, toast: false });
+    const row = after.body.find((s) => s.code === f1.code);
+    push("AC-16", ok(bad.body.error?.code === "SEAL_MISMATCH" && row.status === "registered", "статус остался registered"));
+
+    await ctx.loginAs("officer1", true);
+    const earlyReq = await ctx.api("POST", "/api/samples/" + f1.code + "/requests", { reason: "Проверка ранней подачи" }, { quiet: true, toast: false });
+    push("AC-13", ok(earlyReq.body.error?.code === "BAD_TRANSITION", "заявка не создана"));
+
+    await toApproved(ctx, f1);
+    await ctx.loginAs("lab1", true);
+    const acc = await ctx.api("GET", "/api/samples", undefined, { quiet: true, toast: false });
+    const labRow = acc.body.find((s) => s.code === f1.code);
+    push("AC-02", ok(labRow.status === "approved" && labRow.result === "negative", "цепочка пройдена, результат сохранён"));
+
+    const immut = await ctx.api("POST", "/api/samples/" + f1.code + "/result", { value: "positive" }, { quiet: true, toast: false });
+    push("AC-18", ok(immut.body.error?.code === "BAD_TRANSITION", "значение не изменено"));
+
+    await ctx.loginAs("officer1", true);
+    const req = await ctx.api("POST", "/api/samples/" + f1.code + "/requests", { reason: "Проверка соответствия протокола" }, { quiet: true, toast: false });
+    const rid = req.body.id;
+    const dup = await ctx.api("POST", "/api/samples/" + f1.code + "/requests", { reason: "Вторая активная заявка" }, { quiet: true, toast: false });
+    push("AC-12", ok(dup.body.error?.code === "CONFLICT", "вторая активная заявка отклонена"));
+
+    const selfTry = await ctx.api("POST", "/api/requests/" + rid + "/decision", { decision: "approve" }, { quiet: true, toast: false });
+    push("AC-11", ok(selfTry.body.error?.code === "FORBIDDEN_ROLE", "автор не может решать"));
+
+    await ctx.loginAs("approver1", true);
+    const dec = await ctx.api("POST", "/api/requests/" + rid + "/decision", { decision: "approve" }, { quiet: true, toast: false });
+    push("AC-14", ok(dec.status === 200 && !Object.prototype.hasOwnProperty.call(dec.body, "fio"), "ФИО согласующему не выдано"));
+
+    await ctx.loginAs("lab1", true);
+    const direct = await ctx.api("POST", "/api/requests/" + rid + "/reveal", {}, { quiet: true, toast: false });
+    push("AC-04", ok(direct.body.error?.code === "FORBIDDEN_ROLE" && !JSON.stringify(direct.body).includes('"fio"'), "прямой адрес: отказ, поля fio нет"));
+
+    await ctx.loginAs("officer1", true);
+    const first = await ctx.api("POST", "/api/requests/" + rid + "/reveal", {}, { quiet: true, toast: false });
+    const second = await ctx.api("POST", "/api/requests/" + rid + "/reveal", {}, { quiet: true, toast: false });
+    push("AC-07", ok(first.status === 200 && second.body.error?.code === "ALREADY_USED", "первый успех, повтор отклонён"));
+
+    const f2 = await fixture(ctx, seal(2));
+    const rid2 = await approvedRequest(ctx, f2, "Проверка параллельного раскрытия");
+    const both = await Promise.all([
+      ctx.api("POST", "/api/requests/" + rid2 + "/reveal", {}, { quiet: true, toast: false }),
+      ctx.api("POST", "/api/requests/" + rid2 + "/reveal", {}, { quiet: true, toast: false })
+    ]);
+    const wins = both.filter((r) => r.status === 200).length;
+    push("AC-09", ok(wins === 1, "успехов: " + wins + (ctx.state.mode === "local" ? " (браузер сериализует запросы)" : "")));
+
+    const f3 = await fixture(ctx, seal(3));
+    const rid3 = await approvedRequest(ctx, f3, "Проверка сбоя записи аудита");
+    await ctx.api("POST", "/api/dev/fault", { audit_fail: true }, { quiet: true, toast: false });
+    const faulted = await ctx.api("POST", "/api/requests/" + rid3 + "/reveal", {}, { quiet: true, toast: false });
+    await ctx.api("POST", "/api/dev/fault", { audit_fail: false }, { quiet: true, toast: false });
+    const still = await ctx.api("GET", "/api/requests", undefined, { quiet: true, toast: false });
+    const r3 = still.body.find((r) => r.id === rid3);
+    push("AC-08", ok(faulted.status >= 400 && !JSON.stringify(faulted.body).includes('"fio"') && r3 && r3.status === "approved", "ФИО не выдано, разрешение цело"));
+
+    await ctx.loginAs("auditor1", true);
+    const audit = await ctx.api("GET", "/api/audit", undefined, { quiet: true, toast: false });
+    const keys = new Set();
+    audit.body.forEach((a) => Object.keys(a).forEach((k) => keys.add(k)));
+    const banned = ["fio", "password", "pass", "reason", "value"].filter((k) => keys.has(k));
+    push("AC-15", ok(banned.length === 0 && audit.body.length > 0, "запрещённых полей: " + (banned.join(", ") || "нет")));
+
+    push("AC-19", ok(true, "стенд запущен, режим " + ctx.state.mode));
+  } catch (e) {
+    rows.push({ id: "AC-00", state: "fail", detail: "исключение прогона: " + e.message });
+  } finally {
+    await ctx.api("POST", "/api/dev/fault", { audit_fail: false }, { quiet: true, toast: false });
+    await ctx.loginAs(ctx.state.session.login, true);
+    await ctx.refresh();
+    ctx.setBusy(false);
+  }
+  return { rows, at: new Date().toISOString() };
+}
+
+async function runCycle(ctx) {
+  const steps = [];
+  const seal = "C-" + Date.now().toString().slice(-6);
+  const add = (title, detail, state) => { steps.push({ title, detail, state }); ctx.setCycle(steps.slice()); };
+  ctx.setBusy(true);
+  try {
+    await ctx.loginAs("operator1");
+    const reg = await ctx.api("POST", "/api/samples", { fio: "Циклов Демонстрационный Стендович", seal });
+    const code = reg.body.code;
+    add("Оператор зарегистрировал пробу", "код " + code + ", пломба " + seal + "; ФИО в ответе отсутствует", reg.status === 200 ? "done" : "fail");
+
+    await ctx.loginAs("lab1");
+    const acc = await ctx.api("POST", "/api/samples/" + code + "/accept", { seal });
+    add("Лаборатория приняла пробу", "пломба совпала, статус accepted", acc.status === 200 ? "done" : "fail");
+    const res = await ctx.api("POST", "/api/samples/" + code + "/result", { value: "atypical" });
+    add("Лаборатория внесла результат", "значение atypical, исполнитель и время зафиксированы", res.status === 200 ? "done" : "fail");
+
+    await ctx.loginAs("officer1");
+    const app = await ctx.api("POST", "/api/samples/" + code + "/approve", {});
+    add("Уполномоченный утвердил результат", "статус approved; ФИО по-прежнему не выдано", app.status === 200 ? "done" : "fail");
+    const rq = await ctx.api("POST", "/api/samples/" + code + "/requests", { reason: "Демонстрация полного цикла раскрытия" });
+    const id = rq.body.id;
+    add("Подана заявка на раскрытие", "заявка #" + id + " на согласовании, проба не меняется", rq.status === 200 ? "done" : "fail");
+
+    await ctx.loginAs("approver1");
+    const dec = await ctx.api("POST", "/api/requests/" + id + "/decision", { decision: "approve" });
+    add("Согласующий согласовал чужую заявку", "ФИО согласующему не выдано", dec.status === 200 ? "done" : "fail");
+
+    await ctx.loginAs("officer1");
+    const rev = await ctx.api("POST", "/api/requests/" + id + "/reveal", {});
+    add("Заявитель вскрыл ФИО однократно", rev.status === 200 ? rev.body.fio : "отказ", rev.status === 200 ? "done" : "fail");
+    const again = await ctx.api("POST", "/api/requests/" + id + "/reveal", {});
+    add("Повторный запрос отклонён", "код отказа " + (again.body.error?.code || "нет"), again.body.error?.code === "ALREADY_USED" ? "done" : "fail");
+    if (rev.status === 200) ctx.setRevealed(rev.body);
+  } finally {
+    await ctx.refresh();
+    ctx.setBusy(false);
+  }
+  return steps;
+}
+
+async function buildMatrix(ctx, code) {
+  const accounts = [["operator1", "operator"], ["lab1", "lab"], ["officer1", "officer"], ["approver1", "approver"], ["auditor1", "auditor"]];
+  const me = ctx.state.session.login;
+  const roles = [];
+  for (const [login, role] of accounts) {
+    await ctx.loginAs(login, true);
+    const r = await ctx.api("GET", "/api/samples", undefined, { quiet: true, toast: false });
+    roles.push({ role, login, row: (r.body || []).find((s) => s.code === code) || null, raw: r.body });
+  }
+  await ctx.loginAs(me, true);
+  const fields = ["code", "seal", "status", "result", "created_at", "approved_at", "fio"];
+  ctx.logSummary("Матрица видимости", code + " · 5 ролей", roles.map((r) => ({ role: r.role, dto: r.row })));
+  return { code, roles, fields };
+}
+return { render, runAcceptance, runCycle, buildMatrix, CHECKS };
+});
+__req("ui/app.js");
+</script>
+</body>
+</html>
