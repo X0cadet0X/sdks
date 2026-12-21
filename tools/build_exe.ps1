@@ -16,12 +16,16 @@ function Stop-Build([string]$Message) {
     exit 1
 }
 
-if ($PSVersionTable.PSVersion.Major -lt 5) { Stop-Build "требуется PowerShell 5 или новее" }
-if (-not $IsWindows -and $env:OS -ne "Windows_NT") { Stop-Build "сборка exe выполняется на Windows 11" }
+if ($env:OS -ne "Windows_NT") { Stop-Build "сборка exe выполняется на Windows 11" }
 
-$Required = @("app\server.py", "adapters\schema.sql", "ui\index.html", "ui\app.js", "core", "web")
+$Required = @("app\server.py", "app\routes.py", "app\session.py", "adapters\schema.sql", "adapters\seed.py", "adapters\db_sqlite.py", "core\services.py", "ui\index.html", "ui\app.js", "web\transport_local.js")
 foreach ($item in $Required) {
     if (-not (Test-Path (Join-Path $Root $item))) { Stop-Build "нет обязательного пути: $item" }
+}
+
+foreach ($package in @("app", "core", "adapters")) {
+    $init = Join-Path $Root "$package\__init__.py"
+    if (-not (Test-Path $init)) { New-Item -ItemType File -Path $init | Out-Null }
 }
 
 if ($Clean) {
@@ -44,17 +48,15 @@ if (-not (Test-Path $Vpy)) {
 & $Vpy -m pip install --upgrade pip pyinstaller
 if ($LASTEXITCODE -ne 0) { Stop-Build "не удалось установить PyInstaller" }
 
-$UiData = "ui;ui"
-$SchemaData = "adapters\schema.sql;adapters"
-
 & $Vpy -m PyInstaller `
     --onefile `
     --name $Name `
     --distpath dist `
     --workpath var\build `
     --specpath var `
-    --add-data $UiData `
-    --add-data $SchemaData `
+    --add-data "ui;ui" `
+    --add-data "web;web" `
+    --add-data "adapters\schema.sql;adapters" `
     --hidden-import sqlite3 `
     --noconfirm `
     app\server.py
@@ -68,5 +70,4 @@ $Size = [math]::Round((Get-Item $Exe).Length / 1MB, 2)
 Write-Host ""
 Write-Host "готово: $Exe" -ForegroundColor Green
 Write-Host "размер: $Size МБ"
-Write-Host "запуск двойным кликом: сервер поднимается только на 127.0.0.1, наружу не публикуется"
-Write-Host "данные стенда вымышленные, файл базы хранится рядом с профилем пользователя"
+Write-Host "запуск двойным кликом: сервер только на 127.0.0.1, база в профиле пользователя"

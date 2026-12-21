@@ -14,13 +14,13 @@
 | AC-02 | F-02, F-03, F-04 | сервер / сценарий | сквозная цепочка статусов, исполнитель и время | tests/scenarios/ac02_pipeline.json | ⬜ |
 | AC-03 | F-03, D-02 | сервер / сценарий | результат без приёма отклоняется | tests/scenarios/ac03_bad_transition.json | ⬜ |
 | AC-04 | S-01, S-04 | сервер / сценарий | лаборатория по прямому адресу: отказ, поля ФИО в ответе нет | tests/scenarios/ac04_lab_direct_url.json | ⬜ |
-| AC-05 | D-01 | БД / отдельная проверка | дубль кода отклоняется базой | tests/sql/ac05_duplicate_code.sql | ⬜ |
-| AC-06 | D-02 | БД / отдельная проверка | результат для несуществующей пробы отклоняется базой | tests/sql/ac06_orphan_result.sql | ⬜ |
+| AC-05 | D-01 | БД / отдельная проверка | дубль кода отклоняется базой | tests/sql/ac05_duplicate_code.sql | ✅ |
+| AC-06 | D-02 | БД / отдельная проверка | результат для несуществующей пробы отклоняется базой | tests/sql/ac06_orphan_result.sql | ✅ |
 | AC-07 | F-07, S-03 | сервер / сценарий | первое раскрытие даёт ФИО, повтор — отказ | tests/scenarios/ac07_reveal_once.json | ⬜ |
 | AC-08 | D-04 | вместе / транзакция | сбой аудита: ФИО не выдано, разрешение цело | tests/scenarios/ac08_audit_fault.json | ⬜ |
 | AC-09 | D-04, F-07 | вместе / транзакция | два одновременных раскрытия: один успех, одно событие | tests/scenarios/ac09_parallel_reveal.json | ⬜ |
 | AC-10 | D-05 | сервер / сценарий | перезапуск: данные на месте | tests/scenarios/ac10_restart.json | ⬜ |
-| AC-11 | S-02 | сервер / сценарий | автор не согласует свою заявку | tests/scenarios/ac11_self_approval.json | ⬜ |
+| AC-11 | S-02 | сервер / сценарий | автор не согласует свою заявку | tests/scenarios/ac11_self_approval.json | ✅ |
 | AC-12 | D-06 | БД / отдельная проверка | вторая активная заявка на пробу не создаётся | tests/scenarios/ac12_active_request.json | ⬜ |
 | AC-13 | F-05 | сервер / сценарий | заявка по неутверждённой пробе не создаётся | tests/scenarios/ac13_request_not_approved.json | ⬜ |
 | AC-14 | F-06 | сервер / сценарий | решение по чужой заявке, ФИО согласующему не выдаётся, проба не меняется | tests/scenarios/ac14_foreign_decision.json | ⬜ |
